@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>MetaReadMe</title>
+<link>https://m8e.ir/</link>
+<description>Latest articles from MetaReadMe</description>
+
+<item>
+<title>Use Hibernate second level cache with redis</title>
+<link>https://m8e.ir/blog/3384535739-use-hibernate-second-level-cache-with-redis.html</link>
+<guid>https://m8e.ir/blog/3384535739-use-hibernate-second-level-cache-with-redis.html</guid>
+<description>Hibernate comes with a powerful caching mechanism that can dramatically cut down on database queries when used correctly. By default, every Session in Hibernate has a built-in first-level cache, but that only lives for the duration of the session. The second-level cache extends this capability across sessions and even across application nodes when backed by a distributed provider like Redis. In a Spring Boot project, Hibernate’s second-level cache is often a better choice than the generic Spring Boot cache because it understands entity lifecycle events, manages evictions automatically, and is tightly integrated with Hibernate’s query and entity management.</description>
+<pubDate>Fri, 05 Sep 2025 15:49:45 GMT</pubDate>
+</item>
+
+<item>
+<title>5 ways to create an HTTP server in Golang</title>
+<link>https://m8e.ir/blog/2536308343-5-ways-to-create-an-http-server-in-golang.html</link>
+<guid>https://m8e.ir/blog/2536308343-5-ways-to-create-an-http-server-in-golang.html</guid>
+<description>Since Go was released, it has gotten better, and more tools and frameworks created for different purposes that make Go programming and maintenance easier. Choosing the right Golang HTTP framework depends on your priorities. net/http offers flexibility and control but can be verbose. FastHTTP prioritizes performance but requires more manual configuration. Gin and Fiber balance performance and features, while Echo is highly customizable. Consider your project&#39;s needs and your development style to make the best choice.</description>
+<pubDate>Fri, 27 Sep 2024 14:52:42 GMT</pubDate>
+</item>
+
+<item>
+<title>Don&#39;t treat technical design document as a dilemma!</title>
+<link>https://m8e.ir/blog/2397766859-don&#39;t-treat-technical-design-document-as-a-dilemma.html</link>
+<guid>https://m8e.ir/blog/2397766859-don&#39;t-treat-technical-design-document-as-a-dilemma.html</guid>
+<description>The discussed content highlights the importance of documentation in software development, stressing its role in project clarity and success. While clear, self-explanatory code is ideal, complex projects may benefit from detailed technical design documents (TDDs) to aid understanding and collaboration. TDDs facilitate communication, manage project intricacies, and foresee issues, enhancing project outcomes. However, in certain contexts like small projects or agile environments, extensive TDDs may be unnecessary. Alternative documentation methods such as wikis, diagrams, or well-commented code can effectively capture essential design decisions. Context-specific factors like project complexity and time constraints should inform decisions on formal TDD creation, recognizing the importance of adaptability in documentation approaches.</description>
+<pubDate>Thu, 15 Aug 2024 15:47:38 GMT</pubDate>
+</item>
+
+<item>
+<title>When should and should not REFACTOR?</title>
+<link>https://m8e.ir/blog/2363433053-when-should-and-should-not-refactor.html</link>
+<guid>https://m8e.ir/blog/2363433053-when-should-and-should-not-refactor.html</guid>
+<description>The article discusses the importance of understanding the project complexity matrix for effective project management. It highlights the benefits and risks associated with refactoring code. Refactoring offers advantages like increased productivity and bug identification but carries risks such as regressions and dormant bugs. The author advises against refactoring without clear objectives, for fun, or when time is limited. Instead, refactoring should be considered in scenarios like dealing with a small scope, code complexity hindering development, shifting product requirements, performance optimization, or adopting new technologies. The article emphasizes the need for strategic refactoring, considering the system, team, and business context to improve code quality and support future development.</description>
+<pubDate>Thu, 18 Jul 2024 20:08:36 GMT</pubDate>
+</item>
+
+<item>
+<title>You want to create a SaaS? here is important key factors - part2</title>
+<link>https://m8e.ir/blog/2345716869-you-want-to-create-a-saas-here-is-important-key-factors-part2.html</link>
+<guid>https://m8e.ir/blog/2345716869-you-want-to-create-a-saas-here-is-important-key-factors-part2.html</guid>
+<description>Explore vital factors for building robust SaaS apps. Learn about stateless processes, port binding, concurrency, disposability, dev/prod parity, logs, and admin tasks. These practices ensure scalability, fast startup/shutdown, consistent environments, effective logging, and streamlined administration. Implement them to strengthen your software as a service projects. Stay tuned for more insights on the remaining factors!</description>
+<pubDate>Fri, 14 Jun 2024 18:41:04 GMT</pubDate>
+</item>
+
+<item>
+<title>You want to create a SaaS? here is important key factors - part1</title>
+<link>https://m8e.ir/blog/2328841453-you-want-to-create-a-saas-here-is-important-key-factors-part1.html</link>
+<guid>https://m8e.ir/blog/2328841453-you-want-to-create-a-saas-here-is-important-key-factors-part1.html</guid>
+<description>Software as a Service (SaaS) is a cloud-based software model that delivers applications to end-users through an internet browser. SaaS vendors host services and applications for customers to access on-demand. With a SaaS offering, you do not have to think about how the service is maintained or how the underlying infrastructure is managed</description>
+<pubDate>Mon, 03 Jun 2024 18:08:21 GMT</pubDate>
+</item>
+
+</channel></rss>

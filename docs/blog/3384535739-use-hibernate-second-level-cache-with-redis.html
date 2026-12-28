@@ -15,7 +15,12 @@
     <link rel="stylesheet" href="https://m8e.ir/css/default.min.css">
     <link rel="stylesheet" href="https://m8e.ir/css/github-dark.min.css">
     <script src="https://m8e.ir/js/highlight.min.js"></script>
+    <link rel="alternate" type="application/rss+xml" href="https://m8e.ir/feed.xml">
     
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Use Hibernate second level cache with redis","url":"https://m8e.ir/blog/3384535739-use-hibernate-second-level-cache-with-redis.html","image":"https://github.com/user-attachments/assets/a3aa708f-4b1f-48fa-94b9-0181623c0cdb","datePublished":"2025-09-05T15:49:45Z","author":{"@type":"Person","name":"Alireza Tanoomandian"}}</script>
+    
+    
+    <link rel="canonical" href="https://m8e.ir/blog/3384535739-use-hibernate-second-level-cache-with-redis.html">
     <meta name="robots" content="index,follow" />
     
     <meta name="description" content="Hibernate comes with a powerful caching mechanism that can dramatically cut down on database queries when used correctly. By default, every Session in Hibernate has a built-in first-level cache, but ..." />
@@ -58,7 +63,7 @@
                 <h1 id="post-title" class="text-body-emphasis mt-3">Use Hibernate second level cache with redis</h1>
                 <small class="text-body-secondary">
                     <strong style="font-size: 15px;">Summary. </strong>
-                    <span id="summary-content">Hibernate comes with a powerful caching mechanism that can dramatically cut down on database queries when used correctly. By default, every Session in Hibernate has a built-in first-level cache, but ... </span>
+                    <span id="summary-content" data-full="Hibernate comes with a powerful caching mechanism that can dramatically cut down on database queries when used correctly. By default, every Session in Hibernate has a built-in first-level cache, but that only lives for the duration of the session. The second-level cache extends this capability across sessions and even across application nodes when backed by a distributed provider like Redis. In a Spring Boot project, Hibernate’s second-level cache is often a better choice than the generic Spring Boot cache because it understands entity lifecycle events, manages evictions automatically, and is tightly integrated with Hibernate’s query and entity management.">Hibernate comes with a powerful caching mechanism that can dramatically cut down on database queries when used correctly. By default, every Session in Hibernate has a built-in first-level cache, but ... </span>
                     <span><strong style="font-size: 15px;cursor: pointer;" id="summary-action">more</strong></span>
                 </small>
                 <a href="https://github.com/ARTM2000" style="text-decoration: none;" target="_blank" rel="follow">
@@ -889,8 +894,8 @@ But if you have <strong>batch inserts/updates</strong>, you might invalidate the
             }
         })
 
-        const fullSummary = "Hibernate comes with a powerful caching mechanism that can dramatically cut down on database queries when used correctly. By default, every Session in Hibernate has a built-in first-level cache, but that only lives for the duration of the session. The second-level cache extends this capability across sessions and even across application nodes when backed by a distributed provider like Redis. In a Spring Boot project, Hibernate’s second-level cache is often a better choice than the generic Spring Boot cache because it understands entity lifecycle events, manages evictions automatically, and is tightly integrated with Hibernate’s query and entity management.";
-        const previewSummary = "Hibernate comes with a powerful caching mechanism that can dramatically cut down on database queries when used correctly. By default, every Session in Hibernate has a built-in first-level cache, but ...";
+        const fullSummary = document.getElementById("summary-content").dataset.full;
+        const previewSummary = document.getElementById("summary-content").textContent;
         document.getElementById('summary-action').addEventListener('click', (e) => {
             console.log(e.target.innerText);
             if (e.target.innerText === 'more') {

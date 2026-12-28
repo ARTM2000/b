@@ -15,7 +15,12 @@
     <link rel="stylesheet" href="https://m8e.ir/css/default.min.css">
     <link rel="stylesheet" href="https://m8e.ir/css/github-dark.min.css">
     <script src="https://m8e.ir/js/highlight.min.js"></script>
+    <link rel="alternate" type="application/rss+xml" href="https://m8e.ir/feed.xml">
     
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"When should and should not REFACTOR?","url":"https://m8e.ir/blog/2363433053-when-should-and-should-not-refactor.html","image":"https://github.com/user-attachments/assets/bbdc1430-4cb0-4673-8a8c-ba5551b2a96a","datePublished":"2024-07-18T20:08:36Z","author":{"@type":"Person","name":"Alireza Tanoomandian"}}</script>
+    
+    
+    <link rel="canonical" href="https://m8e.ir/blog/2363433053-when-should-and-should-not-refactor.html">
     <meta name="robots" content="index,follow" />
     
     <meta name="description" content="The article discusses the importance of understanding the project complexity matrix for effective project management. It highlights the benefits and risks associated with refactoring code. Refactoring offers advantages like increased ..." />
@@ -56,7 +61,7 @@
                 <h1 id="post-title" class="text-body-emphasis mt-3">When should and should not REFACTOR?</h1>
                 <small class="text-body-secondary">
                     <strong style="font-size: 15px;">Summary. </strong>
-                    <span id="summary-content">The article discusses the importance of understanding the project complexity matrix for effective project management. It highlights the benefits and risks associated with refactoring code. Refactoring offers advantages like increased ... </span>
+                    <span id="summary-content" data-full="The article discusses the importance of understanding the project complexity matrix for effective project management. It highlights the benefits and risks associated with refactoring code. Refactoring offers advantages like increased productivity and bug identification but carries risks such as regressions and dormant bugs. The author advises against refactoring without clear objectives, for fun, or when time is limited. Instead, refactoring should be considered in scenarios like dealing with a small scope, code complexity hindering development, shifting product requirements, performance optimization, or adopting new technologies. The article emphasizes the need for strategic refactoring, considering the system, team, and business context to improve code quality and support future development.">The article discusses the importance of understanding the project complexity matrix for effective project management. It highlights the benefits and risks associated with refactoring code. Refactoring offers advantages like increased ... </span>
                     <span><strong style="font-size: 15px;cursor: pointer;" id="summary-action">more</strong></span>
                 </small>
                 <a href="https://github.com/ARTM2000" style="text-decoration: none;" target="_blank" rel="follow">
@@ -282,8 +287,8 @@ It's noticeable that <strong>before refactoring starts, the system should have p
             }
         })
 
-        const fullSummary = "The article discusses the importance of understanding the project complexity matrix for effective project management. It highlights the benefits and risks associated with refactoring code. Refactoring offers advantages like increased productivity and bug identification but carries risks such as regressions and dormant bugs. The author advises against refactoring without clear objectives, for fun, or when time is limited. Instead, refactoring should be considered in scenarios like dealing with a small scope, code complexity hindering development, shifting product requirements, performance optimization, or adopting new technologies. The article emphasizes the need for strategic refactoring, considering the system, team, and business context to improve code quality and support future development.";
-        const previewSummary = "The article discusses the importance of understanding the project complexity matrix for effective project management. It highlights the benefits and risks associated with refactoring code. Refactoring offers advantages like increased ...";
+        const fullSummary = document.getElementById("summary-content").dataset.full;
+        const previewSummary = document.getElementById("summary-content").textContent;
         document.getElementById('summary-action').addEventListener('click', (e) => {
             console.log(e.target.innerText);
             if (e.target.innerText === 'more') {

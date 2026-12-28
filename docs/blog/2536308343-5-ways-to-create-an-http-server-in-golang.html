@@ -15,7 +15,12 @@
     <link rel="stylesheet" href="https://m8e.ir/css/default.min.css">
     <link rel="stylesheet" href="https://m8e.ir/css/github-dark.min.css">
     <script src="https://m8e.ir/js/highlight.min.js"></script>
+    <link rel="alternate" type="application/rss+xml" href="https://m8e.ir/feed.xml">
     
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"5 ways to create an HTTP server in Golang","url":"https://m8e.ir/blog/2536308343-5-ways-to-create-an-http-server-in-golang.html","image":"https://github.com/user-attachments/assets/00500c45-f078-4f1a-a87e-b46100490372","datePublished":"2024-09-27T14:52:42Z","author":{"@type":"Person","name":"Alireza Tanoomandian"}}</script>
+    
+    
+    <link rel="canonical" href="https://m8e.ir/blog/2536308343-5-ways-to-create-an-http-server-in-golang.html">
     <meta name="robots" content="index,follow" />
     
     <meta name="description" content="Since Go was released, it has gotten better, and more tools and frameworks created for different purposes that make Go programming and maintenance easier. Choosing the right Golang HTTP framework ..." />
@@ -56,7 +61,7 @@
                 <h1 id="post-title" class="text-body-emphasis mt-3">5 ways to create an HTTP server in Golang</h1>
                 <small class="text-body-secondary">
                     <strong style="font-size: 15px;">Summary. </strong>
-                    <span id="summary-content">Since Go was released, it has gotten better, and more tools and frameworks created for different purposes that make Go programming and maintenance easier. Choosing the right Golang HTTP framework ... </span>
+                    <span id="summary-content" data-full="Since Go was released, it has gotten better, and more tools and frameworks created for different purposes that make Go programming and maintenance easier. Choosing the right Golang HTTP framework depends on your priorities. net/http offers flexibility and control but can be verbose. FastHTTP prioritizes performance but requires more manual configuration. Gin and Fiber balance performance and features, while Echo is highly customizable. Consider your project&#39;s needs and your development style to make the best choice.">Since Go was released, it has gotten better, and more tools and frameworks created for different purposes that make Go programming and maintenance easier. Choosing the right Golang HTTP framework ... </span>
                     <span><strong style="font-size: 15px;cursor: pointer;" id="summary-action">more</strong></span>
                 </small>
                 <a href="https://github.com/ARTM2000" style="text-decoration: none;" target="_blank" rel="follow">
@@ -599,8 +604,8 @@ func main() {
             }
         })
 
-        const fullSummary = "Since Go was released, it has gotten better, and more tools and frameworks created for different purposes that make Go programming and maintenance easier. Choosing the right Golang HTTP framework depends on your priorities. net/http offers flexibility and control but can be verbose. FastHTTP prioritizes performance but requires more manual configuration. Gin and Fiber balance performance and features, while Echo is highly customizable. Consider your project's needs and your development style to make the best choice.";
-        const previewSummary = "Since Go was released, it has gotten better, and more tools and frameworks created for different purposes that make Go programming and maintenance easier. Choosing the right Golang HTTP framework ...";
+        const fullSummary = document.getElementById("summary-content").dataset.full;
+        const previewSummary = document.getElementById("summary-content").textContent;
         document.getElementById('summary-action').addEventListener('click', (e) => {
             console.log(e.target.innerText);
             if (e.target.innerText === 'more') {

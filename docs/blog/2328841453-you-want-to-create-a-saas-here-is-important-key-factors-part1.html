@@ -15,7 +15,12 @@
     <link rel="stylesheet" href="https://m8e.ir/css/default.min.css">
     <link rel="stylesheet" href="https://m8e.ir/css/github-dark.min.css">
     <script src="https://m8e.ir/js/highlight.min.js"></script>
+    <link rel="alternate" type="application/rss+xml" href="https://m8e.ir/feed.xml">
     
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"You want to create a SaaS? here is important key factors - part1","url":"https://m8e.ir/blog/2328841453-you-want-to-create-a-saas-here-is-important-key-factors-part1.html","image":"https://github.com/ARTM2000/b/assets/50656840/9d6750f5-b579-4bc4-a620-c01602f70d49","datePublished":"2024-06-03T18:08:21Z","author":{"@type":"Person","name":"Alireza Tanoomandian"}}</script>
+    
+    
+    <link rel="canonical" href="https://m8e.ir/blog/2328841453-you-want-to-create-a-saas-here-is-important-key-factors-part1.html">
     <meta name="robots" content="index,follow" />
     
     <meta name="description" content="Software as a Service (SaaS) is a cloud-based software model that delivers applications to end-users through an internet browser. SaaS vendors host services and applications for customers to access on-demand. ..." />
@@ -58,7 +63,7 @@
                 <h1 id="post-title" class="text-body-emphasis mt-3">You want to create a SaaS? here is important key factors - part1</h1>
                 <small class="text-body-secondary">
                     <strong style="font-size: 15px;">Summary. </strong>
-                    <span id="summary-content">Software as a Service (SaaS) is a cloud-based software model that delivers applications to end-users through an internet browser. SaaS vendors host services and applications for customers to access on-demand. ... </span>
+                    <span id="summary-content" data-full="Software as a Service (SaaS) is a cloud-based software model that delivers applications to end-users through an internet browser. SaaS vendors host services and applications for customers to access on-demand. With a SaaS offering, you do not have to think about how the service is maintained or how the underlying infrastructure is managed">Software as a Service (SaaS) is a cloud-based software model that delivers applications to end-users through an internet browser. SaaS vendors host services and applications for customers to access on-demand. ... </span>
                     <span><strong style="font-size: 15px;cursor: pointer;" id="summary-action">more</strong></span>
                 </small>
                 <a href="https://github.com/ARTM2000" style="text-decoration: none;" target="_blank" rel="follow">
@@ -281,8 +286,8 @@
             }
         })
 
-        const fullSummary = "Software as a Service (SaaS) is a cloud-based software model that delivers applications to end-users through an internet browser. SaaS vendors host services and applications for customers to access on-demand. With a SaaS offering, you do not have to think about how the service is maintained or how the underlying infrastructure is managed";
-        const previewSummary = "Software as a Service (SaaS) is a cloud-based software model that delivers applications to end-users through an internet browser. SaaS vendors host services and applications for customers to access on-demand. ...";
+        const fullSummary = document.getElementById("summary-content").dataset.full;
+        const previewSummary = document.getElementById("summary-content").textContent;
         document.getElementById('summary-action').addEventListener('click', (e) => {
             console.log(e.target.innerText);
             if (e.target.innerText === 'more') {

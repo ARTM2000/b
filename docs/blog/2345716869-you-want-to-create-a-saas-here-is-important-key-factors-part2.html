@@ -15,7 +15,12 @@
     <link rel="stylesheet" href="https://m8e.ir/css/default.min.css">
     <link rel="stylesheet" href="https://m8e.ir/css/github-dark.min.css">
     <script src="https://m8e.ir/js/highlight.min.js"></script>
+    <link rel="alternate" type="application/rss+xml" href="https://m8e.ir/feed.xml">
     
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"You want to create a SaaS? here is important key factors - part2","url":"https://m8e.ir/blog/2345716869-you-want-to-create-a-saas-here-is-important-key-factors-part2.html","image":"https://github.com/ARTM2000/b/assets/50656840/9d6750f5-b579-4bc4-a620-c01602f70d49","datePublished":"2024-06-14T18:41:04Z","author":{"@type":"Person","name":"Alireza Tanoomandian"}}</script>
+    
+    
+    <link rel="canonical" href="https://m8e.ir/blog/2345716869-you-want-to-create-a-saas-here-is-important-key-factors-part2.html">
     <meta name="robots" content="index,follow" />
     
     <meta name="description" content="Explore vital factors for building robust SaaS apps. Learn about stateless processes, port binding, concurrency, disposability, dev/prod parity, logs, and admin tasks. These practices ensure scalability, fast startup/shutdown, consistent environments, ..." />
@@ -58,7 +63,7 @@
                 <h1 id="post-title" class="text-body-emphasis mt-3">You want to create a SaaS? here is important key factors - part2</h1>
                 <small class="text-body-secondary">
                     <strong style="font-size: 15px;">Summary. </strong>
-                    <span id="summary-content">Explore vital factors for building robust SaaS apps. Learn about stateless processes, port binding, concurrency, disposability, dev/prod parity, logs, and admin tasks. These practices ensure scalability, fast startup/shutdown, consistent environments, ... </span>
+                    <span id="summary-content" data-full="Explore vital factors for building robust SaaS apps. Learn about stateless processes, port binding, concurrency, disposability, dev/prod parity, logs, and admin tasks. These practices ensure scalability, fast startup/shutdown, consistent environments, effective logging, and streamlined administration. Implement them to strengthen your software as a service projects. Stay tuned for more insights on the remaining factors!">Explore vital factors for building robust SaaS apps. Learn about stateless processes, port binding, concurrency, disposability, dev/prod parity, logs, and admin tasks. These practices ensure scalability, fast startup/shutdown, consistent environments, ... </span>
                     <span><strong style="font-size: 15px;cursor: pointer;" id="summary-action">more</strong></span>
                 </small>
                 <a href="https://github.com/ARTM2000" style="text-decoration: none;" target="_blank" rel="follow">
@@ -75,7 +80,7 @@
 <hr>
                 <div class="content mt-3">
                     <p><img src="https://github.com/ARTM2000/b/assets/50656840/9d6750f5-b579-4bc4-a620-c01602f70d49" alt="saas-main-cover" /></p>
-<p>As discussed in a previous <a href="https://m8e.ir/blog/2328841453-you-want-to-create-a-saas-here-is-important-key-factors-part1.html">post</a>, we talk about <em>"What is SaaS?"</em> and its <em>pros & cons</em>. After all, we continued by talking about factors and practices that a <strong>SaaS application</strong> should have and introduced <em><a href="https://12factor.net/">The Twelve Factors app</a></em> and <em><a href="https://domenicoluciani.com/2021/10/30/15-factor-app.html">15 factors app</a></em> along together.</p>
+<p>As discussed in a previous <a href="https://m8e.ir/blog/2328841453-you-want-to-create-a-saas-here-is-important-key-factors-part1.html">post</a>, we talk about <em>"What is SaaS?"</em> and its <em>pros &amp; cons</em>. After all, we continued by talking about factors and practices that a <strong>SaaS application</strong> should have and introduced <em><a href="https://12factor.net/">The Twelve Factors app</a></em> and <em><a href="https://domenicoluciani.com/2021/10/30/15-factor-app.html">15 factors app</a></em> along together.</p>
 <p>Here we continue to explain remained factors:</p>
 <h3 id="6processes">6. Processes</h3>
 <blockquote>
@@ -294,8 +299,8 @@
             }
         })
 
-        const fullSummary = "Explore vital factors for building robust SaaS apps. Learn about stateless processes, port binding, concurrency, disposability, dev/prod parity, logs, and admin tasks. These practices ensure scalability, fast startup/shutdown, consistent environments, effective logging, and streamlined administration. Implement them to strengthen your software as a service projects. Stay tuned for more insights on the remaining factors!";
-        const previewSummary = "Explore vital factors for building robust SaaS apps. Learn about stateless processes, port binding, concurrency, disposability, dev/prod parity, logs, and admin tasks. These practices ensure scalability, fast startup/shutdown, consistent environments, ...";
+        const fullSummary = document.getElementById("summary-content").dataset.full;
+        const previewSummary = document.getElementById("summary-content").textContent;
         document.getElementById('summary-action').addEventListener('click', (e) => {
             console.log(e.target.innerText);
             if (e.target.innerText === 'more') {
