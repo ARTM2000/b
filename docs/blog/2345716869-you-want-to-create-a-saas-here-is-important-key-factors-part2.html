@@ -84,20 +84,20 @@
 <p>Here we continue to explain remained factors:</p>
 <h3 id="6processes">6. Processes</h3>
 <blockquote>
-  <p>Execute the app as one or more <strong>stateless</strong> processes</p>
+<p>Execute the app as one or more <strong>stateless</strong> processes</p>
 </blockquote>
 <p>In the big picture, every application executes in one or more processes in the target execution environment, where it is running on your local system (e.g. your computer or laptop) or the production environment with more resources. This factor emphasizes that each process should be <em>stateless</em>; it means that any data that the process needs should be stored in the <em><a href="https://m8e.ir/blog/2328841453-you-want-to-create-a-saas-here-is-important-key-factors-part1.html#4backingservices">backing services</a></em>, such as a database or cache service.</p>
 <p>By designing the processes in this way, we can keep the whole platform state more robust, we also make these required shared data more available and prevent their loss in case of code deployment, config change, or system scaling for system high-load peak during specific times.</p>
 <p>Although we can use an in-memory cache beside the running process to decrease the response time, for example loading an asset (without a backing service), it's not recommended.</p>
 <h3 id="7portbinding">7. Port binding</h3>
 <blockquote>
-  <p>Export services via port binding</p>
+<p>Export services via port binding</p>
 </blockquote>
 <p>Some used technologies for creating a web app or services that do not expose themselves, but they use a container such as <a href="http://httpd.apache.org/"><em>Apache HTTPD</em></a> or <a href="https://www.f5.com/go/product/welcome-to-nginx"><em>Nginx</em></a> or for java apps run inside <a href="https://tomcat.apache.org/"><em>Tomcat</em></a>. This factor said that despite using this kind of technology or not, to export a service we have to use port binding, whether you use <code>HTTP</code> protocol or others.</p>
 <p>It's important to note that by using <em>port binding</em>  approach we are capable of using our service as a <strong>backing service</strong> for other services by providing a URL in the consumer app <a href="https://m8e.ir/blog/2328841453-you-want-to-create-a-saas-here-is-important-key-factors-part1.html#3configuration">configuration</a>.</p>
 <h3 id="8concurrency">8. Concurrency</h3>
 <blockquote>
-  <p>Scale out via the process model</p>
+<p>Scale out via the process model</p>
 </blockquote>
 <p>Before talking about concurrency, we have to know precisely about the <em>process model</em>. By the process model, or better to say <em>unix process model</em>, we tend to say that each process should have the following properties in the case of web or SaaS app:</p>
 <ul>
@@ -107,15 +107,15 @@
 <li>Long-running or resource-intensive tasks should be handled in a separate process to improve the performance and responsiveness of the main application</li>
 <li>Some dedicated tasks like data processing, queuing, or communication with external services preferred to operate on different processes</li>
 </ul>
-<p>This model's importance appears when we want to scale out the system; This means that adding more concurrency is a simple and reliable operation. </p>
+<p>This model's importance appears when we want to scale out the system; This means that adding more concurrency is a simple and reliable operation.</p>
 <p>Keep in mind that these kinds of apps should not daemonize or write PID files to manage their lifetime. Instead, the system's process manager (such as systemd, the available cloud process manager) manages the output stream (like logs), responds to crashed processes, and handles controlled restarts and shutdowns.</p>
 <h3 id="9disposability">9. Disposability</h3>
 <blockquote>
-  <p>Maximize robustness with fast startup and graceful shutdown</p>
+<p>Maximize robustness with fast startup and graceful shutdown</p>
 </blockquote>
-<p>If you can start or stop the app at any time with near to no pain, you did this factor very well. Plus robustness, it helps you to make code or config changes so fast in different environments. </p>
+<p>If you can start or stop the app at any time with near to no pain, you did this factor very well. Plus robustness, it helps you to make code or config changes so fast in different environments.</p>
 <p>Ideally, a process should run so fast, and the time from the running moment of the command or starting the process, until everything is ready to use, should be too short, only a few seconds. It brings us to a more agile situation that helps to release or scale up easily.</p>
-<p>Shutting down a process should be considered as it might interrupt an ongoing task or request and cause data corruption or change the data to an invalid state. It's common to listen to the <a href="https://www.gnu.org/software/libc/manual/html_node/Termination-Signals.html">termination signals</a> like the <code>SIGTERM</code> signal (or <code>SIGINT</code> in development). After receiving this signal in sync processes should stop accepting new requests and wait until the ongoing tasks reach a termination state (most often the task ends), then exiting. </p>
+<p>Shutting down a process should be considered as it might interrupt an ongoing task or request and cause data corruption or change the data to an invalid state. It's common to listen to the <a href="https://www.gnu.org/software/libc/manual/html_node/Termination-Signals.html">termination signals</a> like the <code>SIGTERM</code> signal (or <code>SIGINT</code> in development). After receiving this signal in sync processes should stop accepting new requests and wait until the ongoing tasks reach a termination state (most often the task ends), then exiting.</p>
 <p>For tasks that may not be completed promptly, such as long polling, the consumer should attempt to reconnect to ensure continued operation.</p>
 <p>In async and worker processes, graceful shutdown is achieved by returning the current task to the work queue. For example, in message brokers like <em>RabbitMQ</em> the worker should send <code>NACK</code> which returns the message to the broker to handle by another process.</p>
 <p>Most problems that might arise by incorrect shutdown are listed as follows:</p>
@@ -131,17 +131,17 @@
 </ul>
 <h3 id="10devprodparity">10. Dev/prod parity</h3>
 <blockquote>
-  <p>Keep development, staging, and production as similar as possible</p>
+<p>Keep development, staging, and production as similar as possible</p>
 </blockquote>
 <p><img src="https://github.com/ARTM2000/b/assets/50656840/9fdef0e8-af99-4f30-8b87-ac64b0139ea4" alt="before-devops-after-devops" />
 <small>Source: <a href="https://turnoff.us/geek/before-devops-after-devops/">turnoff.us</a></small></p>
 <p>Software running typically occurs in various environments, including local developer machines for code writing and modification, staging or UAT environments for testing and validation, and finally production servers for deployment and live operation. Despite the common properties and requirements of these environments, some differences exist. For example, in local development, you are running the same <a href="https://m8e.ir/blog/2328841453-you-want-to-create-a-saas-here-is-important-key-factors-part1.html#1codebase">codebase</a> as one that will run in other environments, but for the required fast pace of developing and testing, you might need different setup on <em>backing services</em>, <em>config</em>, etc. or run the code on other OS (e.g. you are developing on macOS but the production running on Ubuntu server).</p>
-<p>On the other hand, sadly, the developer might only change the code or config but others, like operation engineers, are responsible for deploying the changes. </p>
+<p>On the other hand, sadly, the developer might only change the code or config but others, like operation engineers, are responsible for deploying the changes.</p>
 <p>This factor said that the difference between the running environments should be as much as possible; For example, using the same stack on environment. It means that don't use SQLite for the local development and PostgreSQL on production or don't use local memory caching in local and use Memcached on other environments. Nowadays, by using containerization technologies, such as Docker or <a href="https://www.vagrantup.com/">Vagrant</a>, it is easily achievable to keep the used backing services technology the same. The developer should be involved in the deployment to see the app's behavior and if some actions are required, do them right in time.</p>
 <p>Another important note is to keep the technologies' versions in different environments the same. Most of the used languages and technologies are always in progress to bring new features, fix issues, and enhance their capabilities. Although it's a practice to make their changes <em>backward compatible</em>, it's reasonable not to accept the risk of outer dependencies changes on the fly and instead specify what versions we are using.</p>
 <h3 id="11logs">11. Logs</h3>
 <blockquote>
-  <p>Treat logs as event streams</p>
+<p>Treat logs as event streams</p>
 </blockquote>
 <p>Software without logs is like a black box system. It's impossible to trace, monitor, or debug activities without logs that are typically separated into three categories:</p>
 <ol>
@@ -149,12 +149,12 @@
 <li>Business event logs</li>
 <li>Audit logs</li>
 </ol>
-<p>Each type has its properties (e.g. storing strategy, privacy &amp; sensitivity, and the way of using), but in the first step, we should gather the logs from the app. This factor said, "Logs are the <em>stream</em> of <strong>aggregated</strong>, <strong>time-ordered</strong> events collected from the output streams of all running processes and backing services". In some software, logs are stored in files that rotate at a specific time, and in others, logs are unbuffered and written to <code>stdout</code>. </p>
+<p>Each type has its properties (e.g. storing strategy, privacy &amp; sensitivity, and the way of using), but in the first step, we should gather the logs from the app. This factor said, "Logs are the <em>stream</em> of <strong>aggregated</strong>, <strong>time-ordered</strong> events collected from the output streams of all running processes and backing services". In some software, logs are stored in files that rotate at a specific time, and in others, logs are unbuffered and written to <code>stdout</code>.</p>
 <p>It is crucial to emphasize that the application is not responsible for managing or directing its output stream. This responsibility lies with the execution environment. In local development, developers will view this stream in the foreground, at staging and production environments, these process logs will be captured by the execution environment, grouped with other processes' logs, and routed to one or more final destinations for <em>viewing</em> and long-term <em>archival</em>. For example, if you are using docker to manage your environment you can use open-source log routers like <a href="https://docs.docker.com/config/containers/logging/fluentd/"><em>fluentd</em></a>, or if you plan to store your data in ElasticSearch, you can use <a href="https://www.elastic.co/beats/filebeat"><em>FileBeat</em></a> to gather all logs and ship them to ElasticSearch for further processes.</p>
 <p>Keep in mind that well-structured and informative logs are essential for effectively responding to potential issues and identifying opportunities for improvement.</p>
 <h3 id="12adminprocesses">12. Admin processes</h3>
 <blockquote>
-  <p>Run admin/management tasks as one-off processes</p>
+<p>Run admin/management tasks as one-off processes</p>
 </blockquote>
 <p>Every app has processes for regular business-related tasks, such as handling web requests. There might exist some that will help developers to do <em>one-off</em> <strong>administrative</strong> or <strong>maintenance</strong> tasks for the app, like:</p>
 <ul>
@@ -165,6 +165,7 @@
 <p>These processes should be run in a similar environment as the regular long-running process that ships with the same codebase and config on the same release version. In local development, developers run the one-off admin processes inside the shell command at the codebase directory, and on production, they will use SSH or other remote command execution mechanisms to access the execution environment for running the process.</p>
 <h2 id="thatsalltwelvefactors">That's all twelve factors</h2>
 <p>We discussed the 12 Factors app in the current and previous posts and explained them precisely to make you familiar with the facts and practices that make software development core characteristics of the software as a service. But there are three more factors that we will explore together in the future. I hope you find this content helpful and use the practices in your future projects!</p>
+
                 </div>
                 <div class="social-wrapper"
                     style="display: flex; justify-content: center;"

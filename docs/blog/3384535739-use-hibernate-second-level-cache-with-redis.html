@@ -86,13 +86,16 @@
 <li><a href="#differenthibernatecachelevels">Different Hibernate cache levels</a></li>
 <li><a href="#whyusehibernatesecondlevelcacheinsteadofspringbootstartercache">Why use Hibernate 2nd-level cache instead of Spring Boot Starter Cache</a></li>
 <li><a href="#howdoesthehibernatesecondlevelcachework">How does the Hibernate second-level cache work?</a></li>
-<li><a href="#diveintocode">Dive into code</a><ul>
+<li><a href="#diveintocode">Dive into code</a>
+<ul>
 <li><a href="#initializeproject">Initialize project</a></li>
 <li><a href="#addcrudroutesandserviceforthenoteentity">Add CRUD routes and service for the <code>note</code> entity</a></li>
 <li><a href="#chooseacacheproviderandsetitup">Choose a cache provider and set it up</a></li>
 <li><a href="#connecthibernatewithredis">Connect Hibernate with Redis</a></li>
 <li><a href="#configuretheredisclient">Configure the Redis Client</a></li>
-<li><a href="#bringitalltogether">Bring it all together!</a></li></ul></li>
+<li><a href="#bringitalltogether">Bring it all together!</a></li>
+</ul>
+</li>
 <li><a href="#wrapitup">Wrap it up!</a></li>
 </ul>
 <h2 id="introductiontohibernateandspringboot">Introduction to Hibernate and Spring Boot</h2>
@@ -137,7 +140,7 @@
 <h3 id="initializeproject">Initialize project</h3>
 <p>First, have to create a Spring Boot project. I prefer a Gradle-Kotlin setup for the project and continue with it, but you can create the project with your desired setup from <a href="https://start.spring.io/">Spring Start Page</a>. Here is the final starter <a href="https://github.com/ARTM2000/hibernate-cache-sample/tree/initial-setup">code</a>.</p>
 <p>For the purpose of this blog post, we need to install these packages and also add <code>lombok</code> to decrease the boilerplate code:</p>
-<pre><code class="kotlin language-kotlin">implementation("org.springframework.boot:spring-boot-starter-actuator:3.5.5")
+<pre><code class="language-kotlin">implementation("org.springframework.boot:spring-boot-starter-actuator:3.5.5")
 implementation("org.springframework.boot:spring-boot-starter-data-jpa:3.5.5")
 implementation("org.springframework.boot:spring-boot-starter-jdbc:3.5.5")
 implementation("org.springframework.boot:spring-boot-starter-web:3.5.5")
@@ -148,7 +151,7 @@ testImplementation("org.springframework.boot:spring-boot-starter-test:3.5.5")
 testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.13.0")
 </code></pre>
 <p>For the database connection, let's create a Docker Compose file with the name <code>compose.yaml</code> as follows:</p>
-<pre><code class="yaml language-yaml">services:
+<pre><code class="language-yaml">services:
   mysql:
     image: mysql:8.0
     container_name: mysql_container
@@ -181,12 +184,12 @@ spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 </code></pre>
 <p>Finally, you should be able to run the project through your IDE or by running the following:</p>
-<pre><code class="bash language-bash">./gradlew bootRun 
+<pre><code class="language-bash">./gradlew bootRun 
 </code></pre>
 <h3 id="addcrudroutesandserviceforthenoteentity">Add CRUD routes and service for the <code>note</code> entity</h3>
 <p>Consider that we want to store a table of <strong>Notes</strong> which includes <code>title</code>, <code>content</code>, and <code>archived</code> as a flag to whether the note is archived or not. Then, add a simple CRUD (Create, Read, Update, Delete) operation with a REST API to interact with it. Here is the final <a href="https://github.com/ARTM2000/hibernate-cache-sample/tree/basic-services">code</a>.</p>
 <p>So, first create an entity class for <code>Note</code> in <code>src/main/java/me/artm2000/hibernatecache/database/entity</code>. You should create the packages <code>database.entity</code> if you follow along. Finally, here is the <code>Note.java</code> entity class:</p>
-<pre><code class="java language-java">// src/main/java/me/artm2000/hibernatecache/database/entity/Note.java
+<pre><code class="language-java">// src/main/java/me/artm2000/hibernatecache/database/entity/Note.java
 package me.artm2000.hibernatecache.database.entity;
 
 import jakarta.persistence.*;
@@ -208,7 +211,7 @@ public class Note {
 }
 </code></pre>
 <p>Next, we're going to create the <code>JpaRepository</code> for the <code>Note</code> entity in <code>src/main/java/me/artm2000/hibernatecache/database/repository</code> with the name <code>NoteRepository.java</code>. Here is the repository code:</p>
-<pre><code class="java language-java">// src/main/java/me/artm2000/hibernatecache/database/repository/NoteRepository.java
+<pre><code class="language-java">// src/main/java/me/artm2000/hibernatecache/database/repository/NoteRepository.java
 package me.artm2000.hibernatecache.database.repository;
 
 import me.artm2000.hibernatecache.database.entity.Note;
@@ -225,7 +228,7 @@ public interface NoteRepository extends JpaRepository&lt;Note, Long&gt; {
 }
 </code></pre>
 <p>After creating the entity and the repository, we're going to create the <code>NoteService</code> interface and <code>NoteServiceImpl</code> as its implementation as follows:</p>
-<pre><code class="java language-java">// src/main/java/me/artm2000/hibernatecache/service/NoteService.java
+<pre><code class="language-java">// src/main/java/me/artm2000/hibernatecache/service/NoteService.java
 package me.artm2000.hibernatecache.service;
 
 import me.artm2000.hibernatecache.database.entity.Note;
@@ -251,7 +254,7 @@ public interface NoteService {
 }
 </code></pre>
 <p>And the implementation:</p>
-<pre><code class="java language-java">// src/main/java/me/artm2000/hibernatecache/service/impl/NoteServiceImpl.java
+<pre><code class="language-java">// src/main/java/me/artm2000/hibernatecache/service/impl/NoteServiceImpl.java
 package me.artm2000.hibernatecache.service.impl;
 
 import lombok.RequiredArgsConstructor;
@@ -324,7 +327,7 @@ public class NoteServiceImpl implements NoteService {
 }
 </code></pre>
 <p>Now, we can add the controller:</p>
-<pre><code class="java language-java">// src/main/java/me/artm2000/hibernatecache/controller/NoteController.java
+<pre><code class="language-java">// src/main/java/me/artm2000/hibernatecache/controller/NoteController.java
 package me.artm2000.hibernatecache.controller;
 
 import lombok.RequiredArgsConstructor;
@@ -409,7 +412,7 @@ public class NoteController {
 <p>Redis is an open-source, in-memory data store that is blazing fast and battle-tested in production. It can act as a centralized cache for all your app instances, ensuring that no matter which instance serves a request, the cache is consistent. With libraries like Redisson, you can integrate Redis with Hibernate’s second-level cache without too much hassle.</p>
 <h3 id="connecthibernatewithredis">Connect Hibernate with Redis</h3>
 <p>The easy-to-use way of connecting Redis as a Hibernate 2nd-level cache provider is to use the <code>redisson-hibernate</code> package, which has support for Hibernate <code>CacheFactory</code> by default. You have to install the following dependency to bring this package to the project:</p>
-<pre><code class="kotlin language-kotlin">implementation("org.redisson:redisson-hibernate-6:3.50.0")
+<pre><code class="language-kotlin">implementation("org.redisson:redisson-hibernate-6:3.50.0")
 </code></pre>
 <p>It's important that the <code>redisson-hibernate-x</code> version follows the current Hibernate package version. So, if you're reading this blog post and you're using a different Hibernate version, you have to install the proper version with your Hibernate package version.</p>
 <p>To enable Hibernate second-level cache, you have to set these properties too:</p>
@@ -429,7 +432,7 @@ spring.jpa.properties.hibernate.cache.region.factory_class=org.redisson.hibernat
 spring.jpa.properties.hibernate.cache.use_minimal_puts=true
 </code></pre>
 <p>To enable cache on an entity, you have to add the following annotation to the entity:</p>
-<pre><code class="java language-java">// src/main/java/me/artm2000/hibernatecache/database/entity/Note.java
+<pre><code class="language-java">// src/main/java/me/artm2000/hibernatecache/database/entity/Note.java
 package me.artm2000.hibernatecache.database.entity;
 
 import org.hibernate.annotations.Cache;
@@ -445,34 +448,47 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
 public class Note {
 // ...
 }
+
 </code></pre>
 <p>There are 4 types of eviction strategies:</p>
 <ul>
-<li><p><strong>Read-Only</strong></p>
+<li>
+<p><strong>Read-Only</strong></p>
 <ul>
 <li>Best for reference data that never changes (e.g., country codes).</li>
 <li>Entities are cached and never updated.</li>
-<li>Any attempt to update results in an exception.</li></ul></li>
-<li><p><strong>Read-Write</strong></p>
+<li>Any attempt to update results in an exception.</li>
+</ul>
+</li>
+<li>
+<p><strong>Read-Write</strong></p>
 <ul>
 <li>Safe for mutable entities.</li>
 <li>Uses “soft locks” to ensure only one transaction updates a cached entry at a time.</li>
-<li>Ensures strong consistency but with some performance cost.</li></ul></li>
-<li><p><strong>Nonstrict-Read-Write</strong></p>
+<li>Ensures strong consistency but with some performance cost.</li>
+</ul>
+</li>
+<li>
+<p><strong>Nonstrict-Read-Write</strong></p>
 <ul>
 <li>Allows cached entities to become stale for a short time.</li>
 <li>No strict locking; entries are evicted on update.</li>
-<li>Offers better performance but weaker consistency.</li></ul></li>
-<li><p><strong>Transactional</strong></p>
+<li>Offers better performance but weaker consistency.</li>
+</ul>
+</li>
+<li>
+<p><strong>Transactional</strong></p>
 <ul>
 <li>Requires a fully transactional cache provider (e.g., JTA with Infinispan).</li>
 <li>Guarantees the strongest consistency between cache and database.</li>
-<li>Mostly used in advanced enterprise setups.</li></ul></li>
+<li>Mostly used in advanced enterprise setups.</li>
+</ul>
+</li>
 </ul>
 <p>You can pick one of them based on your requirement.</p>
 <h4 id="customizeregionname">Customize region name</h4>
 <p>Hibernate by default converts the entity class reference to its region name (e.g., <code>me.artm2000.hibernatecache.database.entity.Note</code> for Note entity).  You can customize it with <code>@Cache</code> and pass the <code>region</code> value to it as below:</p>
-<pre><code class="java language-java">// src/main/java/me/artm2000/hibernatecache/database/entity/Note.java
+<pre><code class="language-java">// src/main/java/me/artm2000/hibernatecache/database/entity/Note.java
 package me.artm2000.hibernatecache.database.entity;
 
 ...
@@ -487,7 +503,7 @@ public class Note {
 <p>In this example, we set the region name to <code>entity.note</code>.</p>
 <h4 id="configurequerycache">Configure query cache</h4>
 <p>Here is an example for enabling the Hibernate query cache on <code>NoteRepository</code>:</p>
-<pre><code class="java language-java">// src/main/java/me/artm2000/hibernatecache/database/repository/NoteRepository.java
+<pre><code class="language-java">// src/main/java/me/artm2000/hibernatecache/database/repository/NoteRepository.java
 package me.artm2000.hibernatecache.database.repository;
 
 // ...
@@ -509,7 +525,7 @@ public interface NoteRepository extends JpaRepository&lt;Note, Long&gt; {
         @QueryHint(name = "org.hibernate.cacheRegion", value = "query.findAllNotes")
     })
     List&lt;Note&gt; findAll();
-
+    
     @QueryHints({
         @QueryHint(name = "org.hibernate.cacheable", value = "true"),
         @QueryHint(name = "org.hibernate.cacheRegion", value = "query.findAllNotesByArchived")
@@ -518,14 +534,14 @@ public interface NoteRepository extends JpaRepository&lt;Note, Long&gt; {
 }
 </code></pre>
 <blockquote>
-  <p>It's totally recommended to set a region name as much as possible and prevent using the default region name for more control and efficiency.</p>
+<p>It's totally recommended to set a region name as much as possible and prevent using the default region name for more control and efficiency.</p>
 </blockquote>
 <h3 id="configuretheredisclient">Configure the Redis Client</h3>
 <p>By default, <code>org.redisson.hibernate.RedissonRegionFactory</code> reads its configuration from <code>src/main/resources/redisson.json</code> or <code>src/main/resources/redisson.yaml</code>, and you can configure it with this file. <a href="https://redisson.pro/docs/configuration/#using-yaml">Here is more info</a>.</p>
-<p>It should work if you have the same properties for different deployments and running environments, but unfortunately, it's not a common case, and the connection properties, credentials, host, and many more parameters are different for each environment. So, suppose you plan to run the application with different profiles (e.g., local, demo, or production). In that case, you will face some problems as this region factory did not load in the scope of the Spring Boot app, and the related profile properties did not affect anything. </p>
+<p>It should work if you have the same properties for different deployments and running environments, but unfortunately, it's not a common case, and the connection properties, credentials, host, and many more parameters are different for each environment. So, suppose you plan to run the application with different profiles (e.g., local, demo, or production). In that case, you will face some problems as this region factory did not load in the scope of the Spring Boot app, and the related profile properties did not affect anything.</p>
 <p>So, to solve this issue, you can create a new <code>RegionFactory</code> class that extends the <code>RedissonRegionFactory</code> and override the <code>createRedissonClient</code> method with some tricks to load properties from <code>application.properties</code> or load the <em>active profile</em> configuration.</p>
 <p>But before all, we need a Redisson client to load the configuration from our desired source, like <code>application.properties</code>. As it's clean to use this configuration as <strong>Bean</strong> for further Redis use cases, we create <strong>configuration</strong> class as follows, with a static method to build a client and use it in a bean method:</p>
-<pre><code class="java language-java">// src/main/java/me/artm2000/hibernatecache/common/config/RedisConfig.java
+<pre><code class="language-java">// src/main/java/me/artm2000/hibernatecache/common/config/RedisConfig.java
 package me.artm2000.hibernatecache.common.config;
 
 import org.redisson.Redisson;
@@ -567,7 +583,7 @@ public class RedisConfig {
 }
 </code></pre>
 <p>Then use the <code>getRedissonClient</code> static method in a new class with the name <code>CustomizeRegionFactory</code> that extends Redisson's <code>RedissonRegionFactory</code> class to override the <code>createRedissonClient</code> to create a Redisson client in our own way:</p>
-<pre><code class="java language-java">// src/main/java/me/artm2000/hibernatecache/common/CustomizeRegionFactory.java
+<pre><code class="language-java">// src/main/java/me/artm2000/hibernatecache/common/CustomizeRegionFactory.java
 package me.artm2000.hibernatecache.common;
 
 import me.artm2000.hibernatecache.common.config.RedisConfig;
@@ -590,12 +606,12 @@ public class CustomizeRegionFactory extends RedissonRegionFactory {
     }
 }
 </code></pre>
-<p>I used the <code>spring.data.redis.*</code> properties, but you can use different keys. </p>
+<p>I used the <code>spring.data.redis.*</code> properties, but you can use different keys.</p>
 <p>After all sets, we have to change the <code>spring.jpa.properties.hibernate.cache.region.factory_class</code> property to our new class: <code>me.artm2000.hibernatecache.common.CustomizeRegionFactory</code>. Like below:</p>
 <pre><code>spring.jpa.properties.hibernate.cache.region.factory_class=me.artm2000.hibernatecache.common.CustomizeRegionFactory
 </code></pre>
 <p>We need to make some changes to our Docker Compose file to have a Redis instance running. Here is the final <code>compose.yaml</code> file:</p>
-<pre><code class="yaml language-yaml">services:
+<pre><code class="language-yaml">services:
   mysql:
     image: mysql:8.0
     container_name: mysql_container
@@ -635,7 +651,7 @@ spring.data.redis.database=0
 <p>Here is the <a href="https://github.com/ARTM2000/hibernate-cache-sample/tree/custom-region-factory">final code</a> for this part.</p>
 <h4 id="loadprofilerelatedproperties">Load profile related properties</h4>
 <p>Assume that you use only <em>one profile per deployment</em> (e.g., local, demo, or production). We have to check the active profile (if it exists) and load the related properties or config file (like YAML, as your preference). So, let's add the following method to the <code>src/main/java/me/artm2000/hibernatecache/common/CustomizeRegionFactory.java</code>:</p>
-<pre><code class="java language-java">// src/main/java/me/artm2000/hibernatecache/common/CustomizeRegionFactory.java
+<pre><code class="language-java">// src/main/java/me/artm2000/hibernatecache/common/CustomizeRegionFactory.java
 
     @SuppressWarnings("rawtypes,unchecked")
     private void loadActiveProfile(Map properties) {
@@ -663,10 +679,11 @@ spring.data.redis.database=0
             throw new RuntimeException(e);
         }
     }
+
 </code></pre>
 <p>As you can see, the <code>loadActiveProfile</code> method receives the properties map and tries to put the properties for the active profile into it from <code>application-&lt;profile&gt;.properties</code>. Now, if there is no related properties file for the active profile, it throws an error as expected. You could change this behavior if you want.</p>
 <p>Next, you have to call this method at the beginning of the <code>createRedissonClient</code> method, like below:</p>
-<pre><code class="java language-java">// src/main/java/me/artm2000/hibernatecache/common/CustomizeRegionFactory.java
+<pre><code class="language-java">// src/main/java/me/artm2000/hibernatecache/common/CustomizeRegionFactory.java
 
    protected RedissonClient createRedissonClient(StandardServiceRegistry registry, Map properties) {
         loadActiveProfile(properties);
@@ -675,16 +692,16 @@ spring.data.redis.database=0
 </code></pre>
 <p>For other property file types like YAML, you have to replace the logic with your own.</p>
 <p>Here is the stage <a href="https://github.com/ARTM2000/hibernate-cache-sample/tree/load-config-by-profile">final code</a>. You have to run this with <code>spring.profiles.active=local</code> from IDE or with the following command:</p>
-<pre><code class="bash language-bash">./gradlew bootRun --args='--spring.profiles.active=local'
+<pre><code class="language-bash">./gradlew bootRun --args='--spring.profiles.active=local'
 </code></pre>
 <h3 id="bringitalltogether">Bring it all together! 😎</h3>
 <p>With all these setups, we are now able to use Hibernate's second-level cache on API calls and further use cases. Start with creating a note:</p>
-<pre><code class="bash language-bash">curl -X POST "http://localhost:8080/v1/notes" \
+<pre><code class="language-bash">curl -X POST "http://localhost:8080/v1/notes" \
     -H 'Content-Type: application/json' \
     --data '{"title":"note 1", "content":"this is first content"}'
 </code></pre>
 <p>Now, if you fetch the note via:</p>
-<pre><code class="bash language-bash">curl "http://localhost:8080/v1/notes"
+<pre><code class="language-bash">curl "http://localhost:8080/v1/notes"
 </code></pre>
 <p>You will see this log in your running application that demonstrates Hibernate hits the database to resolve the query:</p>
 <pre><code> ... Getting all non-archived notes
@@ -692,7 +709,7 @@ Hibernate: select n1_0.id,n1_0.archived,n1_0.content,n1_0.title from notes n1_0 
 </code></pre>
 <p><strong>But, here is MAGIC</strong>. If you do the same action, you will receive the response way more faster than before, and no Hibernate SQL query log appears. You can test it yourself and see the result.</p>
 <p>Let's add another note:</p>
-<pre><code class="bash language-bash">curl -X POST "http://localhost:8080/v1/notes" \
+<pre><code class="language-bash">curl -X POST "http://localhost:8080/v1/notes" \
     -H 'Content-Type: application/json' \
     --data '{"title":"note 2", "content":"this is second content"}'
 </code></pre>
@@ -743,10 +760,13 @@ Hibernate: select n1_0.id,n1_0.archived,n1_0.content,n1_0.title from notes n1_0 
 <ul>
 <li>2nd-level cache can grow large → watch your memory usage.</li>
 <li>Tune eviction strategy (LRU, LFU, TTL) to balance freshness and memory usage.</li>
-<li>In Redis/Redisson, define per-region TTLs (e.g., cache products for 5 min, categories for 1 hour). You can define each region config within application.properties or a profile-related one like these (you have to replace <code>&lt;region-name&gt;</code> with your target region name):<ul>
+<li>In Redis/Redisson, define per-region TTLs (e.g., cache products for 5 min, categories for 1 hour). You can define each region config within application.properties or a profile-related one like these (you have to replace <code>&lt;region-name&gt;</code> with your target region name):
+<ul>
 <li><code>spring.jpa.properties.hibernate.cache.redisson.&lt;region-name&gt;.eviction.max_entries</code></li>
 <li><code>spring.jpa.properties.hibernate.cache.redisson.&lt;region-name&gt;.expiration.time_to_live</code></li>
-<li><code>spring.jpa.properties.hibernate.cache.redisson.&lt;region-name&gt;.expiration.max_idle_time</code></li></ul></li>
+<li><code>spring.jpa.properties.hibernate.cache.redisson.&lt;region-name&gt;.expiration.max_idle_time</code></li>
+</ul>
+</li>
 <li>In case of no specific region name configuration, or to globally configure, set the following for <code>query</code>, <code>collection</code>, and <code>naturalid</code> as you could set for region configuration.</li>
 </ul>
 <h3 id="8lazycollectionsandassociations">8. Lazy collections and associations</h3>
@@ -767,6 +787,7 @@ But if you have <strong>batch inserts/updates</strong>, you might invalidate the
 </ul>
 <p>Last word, Hibernate’s 2nd-level cache is a <strong>performance optimization</strong>, not a guaranteed speed-up. Use it selectively for stable, read-heavy data. Choose the right provider (Redis for clusters, Ehcache/Caffeine for single-node), tune eviction policies, and always monitor hit ratios to make sure it’s helping, not hurting.</p>
 <p>Hope you enjoy this content, and it helps you with better development and maintenance.</p>
+
                 </div>
                 <div class="social-wrapper"
                     style="display: flex; justify-content: center;"

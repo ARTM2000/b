@@ -86,30 +86,38 @@
 <li>Stability requirement</li>
 <li>Type of the data in use</li>
 <li>Security concerns</li>
-<li>etc. </li>
+<li>etc.</li>
 </ul>
-<p>After almost clarifying the complexity, consider the software's TTL as the next step. In a world where we face so many changes every day, having a clear expectation of the software project can help you better design and develop the project. </p>
+<p>After almost clarifying the complexity, consider the software's TTL as the next step. In a world where we face so many changes every day, having a clear expectation of the software project can help you better design and develop the project.</p>
 <h2 id="softwarecategorybyttlandcomplexity">Software category by TTL and complexity</h2>
 <p><img src="https://github.com/user-attachments/assets/a1863b7f-701f-4156-a933-b1a39cfd251e" alt="ttl-vs-complexity" /></p>
 <ol>
-<li><p><strong>Short TTL, Low Complexity;</strong> These kinds of software have a narrow and well-defined scope and you can find a proofed solution for them easily. They have a short TTL and low complexity is their core property but you might have seen them more. For example, a simple tik-tack-toe game, or a bash script for rotating a single log file as a temporary solution.</p></li>
-<li><p><strong>Long TTL, Low Complexity;</strong> By keeping the complexity the same and increasing the TTL, we have to consider more terms, like technology in use, predict future events and requirement changes, developer experience, and more. Hopefully, the complexity level is still low, and accidental events or mistakes cannot cause a huge problem but it's a good practice for more complex systems.</p></li>
-<li><p><strong>Short TTL, High Complexity;</strong> Think about media-file analytics software, a real-time data analytics dashboard, etc. They are some complex software projects but they might replaced by other tools.</p></li>
-<li><p><strong>Long TTL, High Complexity;</strong> These are the software we probably use each day or act as backing services for our daily interaction in the real or digital world. Unlike case (2), as complexity grows, an inappropriate decision or mistake could cost you a lot. So, you have to manage changes and decisions accurately.</p></li>
+<li>
+<p><strong>Short TTL, Low Complexity;</strong> These kinds of software have a narrow and well-defined scope and you can find a proofed solution for them easily. They have a short TTL and low complexity is their core property but you might have seen them more. For example, a simple tik-tack-toe game, or a bash script for rotating a single log file as a temporary solution.</p>
+</li>
+<li>
+<p><strong>Long TTL, Low Complexity;</strong> By keeping the complexity the same and increasing the TTL, we have to consider more terms, like technology in use, predict future events and requirement changes, developer experience, and more. Hopefully, the complexity level is still low, and accidental events or mistakes cannot cause a huge problem but it's a good practice for more complex systems.</p>
+</li>
+<li>
+<p><strong>Short TTL, High Complexity;</strong> Think about media-file analytics software, a real-time data analytics dashboard, etc. They are some complex software projects but they might replaced by other tools.</p>
+</li>
+<li>
+<p><strong>Long TTL, High Complexity;</strong> These are the software we probably use each day or act as backing services for our daily interaction in the real or digital world. Unlike case (2), as complexity grows, an inappropriate decision or mistake could cost you a lot. So, you have to manage changes and decisions accurately.</p>
+</li>
 </ol>
 <h2 id="whendoesrefactoringcomeupforthesoftware">When does refactoring come up for the software?</h2>
 <p>By the time, you start to write software or develop a new feature, you have to choose your best option as the problem is understood. In the long term, the software growth or the requirements and environment change can cause a new problem or a performance issue to occur and you have to consider new ways or change the worked solution.</p>
 <p><img src="https://github.com/user-attachments/assets/043d5a56-a5f4-4543-a1fa-be4e64c95a5c" alt="swe-at-google life-span-and-the-importance-of-upgrades" />
 <small>Software engineering at Google - Figure 1-1</small></p>
-<p>As you can see in the chart, the importance of upgrading projects jumped when the lifetime goes from a year to decades. </p>
+<p>As you can see in the chart, the importance of upgrading projects jumped when the lifetime goes from a year to decades.</p>
 <blockquote>
-  <p>For any project that didn't plan for upgrades from the start, that transition is very painful…
-  "Software Engineering at Google" </p>
+<p>For any project that didn't plan for upgrades from the start, that transition is very painful...
+"Software Engineering at Google"</p>
 </blockquote>
 <p>So, it's clear that the refactoring is a part of the system upgrade and it came up front in the long-lived software project, more than a year! Thus, the (2) and (4) cases with the long TTL are the kinds of projects that seem a stage for refactoring! Now we know the place, but <em>why should we refactor??</em></p>
 <h2 id="whyshouldwerefactor">Why should we refactor?</h2>
-<p>Every decision has costs and benefits, and you as a software engineer, developer, technical leader, or engineering manager should consider their tradeoff and then participate in making the decision together. 
-It's noticeable that <strong>before refactoring starts, the system should have proper test coverage first</strong>. </p>
+<p>Every decision has costs and benefits, and you as a software engineer, developer, technical leader, or engineering manager should consider their tradeoff and then participate in making the decision together.
+It's noticeable that <strong>before refactoring starts, the system should have proper test coverage first</strong>.</p>
 <p>Here can encounter the benefits of refactoring:</p>
 <ul>
 <li><strong>Increasing the developer's productivity:</strong> It's about making the code easier to understand. As far as the code is clear and well-structured, not only you and your team but everyone in the engineering team can easily onboard and contribute. Thus, more efficient communication through codebase questions occurred as every teammate had a solid understanding of the issue.</li>
@@ -124,14 +132,14 @@ It's noticeable that <strong>before refactoring starts, the system should have p
 </ul>
 <p>After reviewing the pros &amp; cons, you should be aware of an important note:</p>
 <blockquote>
-  <p>We must keep in mind our ultimate goal: bettering the code in a way that is clear to both you and future developers interacting with the code
-  "Refactoring At Scale, by Maude Lemaire"</p>
+<p>We must keep in mind our ultimate goal: bettering the code in a way that is clear to both you and future developers interacting with the code
+"Refactoring At Scale, by Maude Lemaire"</p>
 </blockquote>
 <h2 id="whennottorefactor">When NOT to refactor?</h2>
 <ul>
 <li><strong>For fun or out of boredom:</strong> When you are refactoring for fun, you're not focusing on the impact your change will have on the code, the overall system, and your coworker. You might have different kinds of motivation; testing new patterns, using more far-fetched language features, etc. <em>There is a time and place for testing new things that refactoring is not the place.</em> Refactoring, ideally, is for the smallest changes for the biggest positive impact.</li>
-<li><strong>Because something catches your eye:</strong> It's common, especially in large teams, that you face a part of the system and think of a better way in place of the current solution and you are not responsible for it. In such a situation, digging into the refactoring without talking to the owner or having a discussion with the author (in case of availability) is a bad thing, as you probably aren't aware of the scope and the problem. Suggesting and talking to the owners is the best move in these situations. </li>
-<li><strong>To make code more extendable:</strong> It might sound a little confusing but as it is unwise try to make the code extendable for the future that hasn't arrived because you don't have a clear understanding of the further requirements and the wins will not be tangible. </li>
+<li><strong>Because something catches your eye:</strong> It's common, especially in large teams, that you face a part of the system and think of a better way in place of the current solution and you are not responsible for it. In such a situation, digging into the refactoring without talking to the owner or having a discussion with the author (in case of availability) is a bad thing, as you probably aren't aware of the scope and the problem. Suggesting and talking to the owners is the best move in these situations.</li>
+<li><strong>To make code more extendable:</strong> It might sound a little confusing but as it is unwise try to make the code extendable for the future that hasn't arrived because you don't have a clear understanding of the further requirements and the wins will not be tangible.</li>
 <li><strong>When you don't have time:</strong> <em>The half-refactored code is the worse thing than the required code to refactor.</em> When there isn't a specific time the refactoring ends, the reader will have trouble following the refactoring path. It also will block the ongoing features or deprecation plans. By the way, if you plan a refactoring but don't have enough time, try to scope down the changes to make some improvements that comfortably reach the finish line.</li>
 </ul>
 <h2 id="whentorefactor">When to refactor?</h2>
@@ -153,6 +161,7 @@ It's noticeable that <strong>before refactoring starts, the system should have p
 <li>Refactoring at Scale by Maude Lemaire - O'Reilly publication</li>
 <li>https://www.iseoblue.com/post/understanding-the-project-complexity-matrix-for-effective-project-management</li>
 </ul>
+
                 </div>
                 <div class="social-wrapper"
                     style="display: flex; justify-content: center;"

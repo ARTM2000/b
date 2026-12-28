@@ -78,7 +78,7 @@
 <hr>
                 <div class="content mt-3">
                     <p><img src="https://github.com/user-attachments/assets/00500c45-f078-4f1a-a87e-b46100490372" alt="5 ways to create an http server in go-min" />
-Go programming language (aka Golang) is one of the most interesting programming languages and is useful for different use cases. By definition, "Go is an open-source programming language that makes it easy to build simple, reliable, and efficient software". It's simple to learn, statically typed and gives you a binary executable as a build result. Since Go was released, it has gotten better, and more tools and frameworks created for different purposes that make Go programming and maintenance easier. </p>
+Go programming language (aka Golang) is one of the most interesting programming languages and is useful for different use cases. By definition, "Go is an open-source programming language that makes it easy to build simple, reliable, and efficient software". It's simple to learn, statically typed and gives you a binary executable as a build result. Since Go was released, it has gotten better, and more tools and frameworks created for different purposes that make Go programming and maintenance easier.</p>
 <p>Here we are demonstrating 5 ways to create an HTTP server and precisely explain their pros and cons. In each example we need to do four simple tasks:</p>
 <ol>
 <li>Serve static JSON on server <code>/</code></li>
@@ -89,80 +89,80 @@ Go programming language (aka Golang) is one of the most interesting programming 
 <p>Although we can do much more on each case, like connecting to the DB, working with the file system, or adding authorization, it's considered to focus on base implementation and explain them further as needed.</p>
 <h2 id="1nethttpgopackage">1. <code>net/http</code> go package:</h2>
 <p>Here is the code:</p>
-<pre><code class="go language-go">package main
+<pre><code class="language-go">package main
 
 import (
-    "encoding/json"
-    "fmt"
-    "log"
-    "net/http"
+	"encoding/json"
+	"fmt"
+	"log"
+	"net/http"
 )
 
 type baseResponse struct {
-    Message string                 `json:"message"`
-    Data    map[string]interface{} `json:"data"`
+	Message string                 `json:"message"`
+	Data    map[string]interface{} `json:"data"`
 }
 
 func handle404Request(w http.ResponseWriter) {
-    // set `Content-Type` header
-    w.Header().Add("Content-Type", "application/json")
+	// set `Content-Type` header
+	w.Header().Add("Content-Type", "application/json")
 
-    // set response status code
-    w.WriteHeader(http.StatusNotFound)
+	// set response status code
+	w.WriteHeader(http.StatusNotFound)
 
-    // encode response struct to json
-    res, _ := json.Marshal(
-        baseResponse{
-            Message: "not found",
-            Data: map[string]interface{}{
-                "detail": "requested resource not found",
-            },
-        },
-    )
+	// encode response struct to json
+	res, _ := json.Marshal(
+		baseResponse{
+			Message: "not found",
+			Data: map[string]interface{}{
+				"detail": "requested resource not found",
+			},
+		},
+	)
 
-    fmt.Fprint(w, string(res))
+	fmt.Fprint(w, string(res))
 
-    log.Default().Println("request resource not found")
+	log.Default().Println("request resource not found")
 }
 
 func indexHandler(w http.ResponseWriter, r *http.Request) {
-    if r.Method != http.MethodGet || r.RequestURI != "/" {
-        handle404Request(w)
-        return
-    }
+	if r.Method != http.MethodGet || r.RequestURI != "/" {
+		handle404Request(w)
+		return
+	}
 
-    // encode response struct to json
-    res, _ := json.Marshal(
-        baseResponse{
-            Message: "http server is running with native package",
-            Data:    map[string]interface{}{"created_by": "ARTM2000"},
-        },
-    )
+	// encode response struct to json
+	res, _ := json.Marshal(
+		baseResponse{
+			Message: "http server is running with native package",
+			Data:    map[string]interface{}{"created_by": "ARTM2000"},
+		},
+	)
 
-    // set `Content-Type` header
-    w.Header().Add("Content-Type", "application/json")
+	// set `Content-Type` header
+	w.Header().Add("Content-Type", "application/json")
 
-    // set response status code
-    w.WriteHeader(http.StatusOK)
+	// set response status code
+	w.WriteHeader(http.StatusOK)
 
-    // write the response
-    fmt.Fprint(w, string(res))
+	// write the response
+	fmt.Fprint(w, string(res))
 }
 
 func main() {
-    http.HandleFunc("/", indexHandler)
+	http.HandleFunc("/", indexHandler)
 
-    defer func() {
-        if r := recover(); r != nil {
-            fmt.Println("panic recovered. error:\n", r)
-        }
-    }()
+	defer func() {
+		if r := recover(); r != nil {
+			fmt.Println("panic recovered. error:\n", r)
+		}
+	}()
 
-    log.Default().Println("server listen on port 3000!")
-    err := http.ListenAndServe(":3000", nil)
-    if err != nil {
-        log.Fatalf("server failed to start: %s", err.Error())
-    }
+	log.Default().Println("server listen on port 3000!")
+	err := http.ListenAndServe(":3000", nil)
+	if err != nil {
+		log.Fatalf("server failed to start: %s", err.Error())
+	}
 }
 </code></pre>
 <p>Let's dive in and explain what's happening. Here we are using the <a href="https://pkg.go.dev/net/http"><code>net/http</code></a> Go native package. We have <code>baseResponse</code> struct that forms our response structure and has the <code>Message</code> and <code>Data</code> fields. We assume that all of our responses should formatted as <code>baseResponse</code>. Then, we have <code>handle404Request</code> and <code>indexHandler</code>. In this way we call <code>handle404Request</code> within the <code>indexHandler</code> as <em>we can not register the request method or the URI pattern</em> and each handler should consider the case.</p>
@@ -170,254 +170,254 @@ func main() {
 <p>In this example, we have no built-in logger or panic recovery and we can implement them in our desired way.</p>
 <h2 id="2fasthttpframework">2. <code>fasthttp</code> framework:</h2>
 <p>Here is the code:</p>
-<pre><code class="go language-go">package main
+<pre><code class="language-go">package main
 
 import (
-    "encoding/json"
-    "fmt"
-    "log"
-    "net/http"
+	"encoding/json"
+	"fmt"
+	"log"
+	"net/http"
 
-    "github.com/valyala/fasthttp"
+	"github.com/valyala/fasthttp"
 )
 
 type baseResponse struct {
-    Message string                 `json:"message"`
-    Data    map[string]interface{} `json:"data"`
+	Message string                 `json:"message"`
+	Data    map[string]interface{} `json:"data"`
 }
 
 type requestHandler struct {}
 
 func (h *requestHandler) handle404Request(ctx *fasthttp.RequestCtx) {
-    ctx.SetContentType("application/json")
-    ctx.SetStatusCode(http.StatusNotFound)
-    res, _ := json.Marshal(
-        baseResponse{
-            Message: "not found",
-            Data: map[string]interface{}{
-                "detail": "request resource not found",
-            },
-        },
-    )
-    ctx.SetBody(res)
+	ctx.SetContentType("application/json")
+	ctx.SetStatusCode(http.StatusNotFound)
+	res, _ := json.Marshal(
+		baseResponse{
+			Message: "not found",
+			Data: map[string]interface{}{
+				"detail": "request resource not found",
+			},
+		},
+	)
+	ctx.SetBody(res)
 
-    log.Default().Println("request resource not found")
+	log.Default().Println("request resource not found")
 }
 
 func (h *requestHandler) indexHandler(ctx *fasthttp.RequestCtx) {
-    ctx.SetContentType("application/json")
-    ctx.SetStatusCode(http.StatusOK)
-    res, _ := json.Marshal(
-        baseResponse{
-            Message: "http server is running with fasthttp framework",
-            Data:    map[string]interface{}{"created_by": "ARTM2000"},
-        },
-    )
-    ctx.SetBody(res)
+	ctx.SetContentType("application/json")
+	ctx.SetStatusCode(http.StatusOK)
+	res, _ := json.Marshal(
+		baseResponse{
+			Message: "http server is running with fasthttp framework",
+			Data:    map[string]interface{}{"created_by": "ARTM2000"},
+		},
+	)
+	ctx.SetBody(res)
 }
 
 func (h *requestHandler) HandleRequests(ctx *fasthttp.RequestCtx) {
-    switch string(ctx.Path()) {
-    case "/":
-        if ctx.IsGet() {
-            h.indexHandler(ctx)
-            return
-        }
-        fallthrough
+	switch string(ctx.Path()) {
+	case "/":
+		if ctx.IsGet() {
+			h.indexHandler(ctx)
+			return
+		}
+		fallthrough
 
-    default:
-        h.handle404Request(ctx)
-    }
+	default:
+		h.handle404Request(ctx)
+	}
 }
 
 func main() {
-    h := requestHandler{}
+	h := requestHandler{}
 
-    defer func() {
-        if r := recover(); r != nil {
-            fmt.Println("panic recovered. error:\n", r)
-        }
-    }()
+	defer func() {
+		if r := recover(); r != nil {
+			fmt.Println("panic recovered. error:\n", r)
+		}
+	}()
 
-    log.Default().Println("server listen on port 3000!")
-    err := fasthttp.ListenAndServe(":3000", h.HandleRequests)
-    if err != nil {
-        log.Fatalf("server failed to start: %s", err.Error())
-    }
+	log.Default().Println("server listen on port 3000!")
+	err := fasthttp.ListenAndServe(":3000", h.HandleRequests)
+	if err != nil {
+		log.Fatalf("server failed to start: %s", err.Error())
+	}
 }
 </code></pre>
 <p><a href="https://github.com/valyala/fasthttp"><code>fasthttp</code></a> is another implementation of <code>HTTP</code> in Go to handle a real heavy load (i.e. more than a hundred thousand rps). As its document said:</p>
 <blockquote>
-  <p>fasthttp was designed for some high performance edge cases. Unless your server/client needs to handle thousands of small to medium requests per second and needs a consistent low millisecond response time fasthttp might not be for you. For most cases, net/http is much better as it's easier to use and can handle more cases. For most cases, you won't even notice the performance difference.</p>
+<p>fasthttp was designed for some high performance edge cases. Unless your server/client needs to handle thousands of small to medium requests per second and needs a consistent low millisecond response time fasthttp might not be for you. For most cases, net/http is much better as it's easier to use and can handle more cases. For most cases, you won't even notice the performance difference.</p>
 </blockquote>
-<p>Unlike <code>net/http</code>, the <code>fasthttp</code> doesn't have a built-in router and we have to manually route the request and the URL's pattern with their request methods. So we have a <code>requestHandler</code> struct with a <code>HandleRequests</code> method to act as a hard-coded router. Like the last example <em>we don't have a built-in logger or panic recovery</em> and we have to implement them manually. </p>
+<p>Unlike <code>net/http</code>, the <code>fasthttp</code> doesn't have a built-in router and we have to manually route the request and the URL's pattern with their request methods. So we have a <code>requestHandler</code> struct with a <code>HandleRequests</code> method to act as a hard-coded router. Like the last example <em>we don't have a built-in logger or panic recovery</em> and we have to implement them manually.</p>
 <h2 id="3ginframework">3. <code>gin</code> framework:</h2>
 <p>Here is the code:</p>
-<pre><code class="go language-go">package main
+<pre><code class="language-go">package main
 
 import (
-    "log"
-    "net/http"
+	"log"
+	"net/http"
 
-    "github.com/gin-gonic/gin"
+	"github.com/gin-gonic/gin"
 )
 
 type baseResponse struct {
-    Message string                 `json:"message"`
-    Data    map[string]interface{} `json:"data"`
+	Message string                 `json:"message"`
+	Data    map[string]interface{} `json:"data"`
 }
 
 func handle404Request(ctx *gin.Context) {
-    log.Default().Println("request resource not found")
-    ctx.JSON(
-        http.StatusNotFound,
-        baseResponse{
-            Message: "not found",
-            Data: map[string]interface{}{
-                "detail": "request resource not found",
-            },
-        },
-    )
+	log.Default().Println("request resource not found")
+	ctx.JSON(
+		http.StatusNotFound,
+		baseResponse{
+			Message: "not found",
+			Data: map[string]interface{}{
+				"detail": "request resource not found",
+			},
+		},
+	)
 }
 
 func indexHandler(ctx *gin.Context) {
-    ctx.JSON(
-        http.StatusOK,
-        baseResponse{
-            Message: "http server is running with gin framework",
-            Data:    map[string]interface{}{"created_by": "ARTM2000"},
-        },
-    )
+	ctx.JSON(
+		http.StatusOK,
+		baseResponse{
+			Message: "http server is running with gin framework",
+			Data:    map[string]interface{}{"created_by": "ARTM2000"},
+		},
+	)
 }
 
 func main() {
-    gin.SetMode(gin.ReleaseMode)
+	gin.SetMode(gin.ReleaseMode)
 
-    router := gin.New()
+	router := gin.New()
 
-    router.Use(gin.Logger())
-    router.Use(gin.Recovery())
+	router.Use(gin.Logger())
+	router.Use(gin.Recovery())
 
-    router.GET("/", indexHandler)
-    router.NoRoute(handle404Request)
+	router.GET("/", indexHandler)
+	router.NoRoute(handle404Request)
 
-    log.Default().Println("server listen on port 3000!")
-    err := router.Run(":3000")
-    if err != nil {
-        log.Fatalf("server failed to start: %s", err.Error())
-    }
+	log.Default().Println("server listen on port 3000!")
+	err := router.Run(":3000")
+	if err != nil {
+		log.Fatalf("server failed to start: %s", err.Error())
+	}
 }
 </code></pre>
 <p><a href="https://github.com/gin-gonic/gin"><code>gin</code></a> framework is one the most popular HTTP frameworks in Go with more than 78K stars at the time of writing this article. It supports built-in routing with HTTP-method declaration on handler registeration, built-in logger and recovery, and some other stuff. As you can see, it's much easier than the explained way due to built-in JSON serialization, setting status, and more. It's also well integrated with other well-known Go packages, such as GORM.</p>
 <h2 id="4fiberframework">4. <code>fiber</code> framework:</h2>
 <p>Here is the code:</p>
-<pre><code class="go language-go">package main
+<pre><code class="language-go">package main
 
 import (
-    "log"
-    "net/http"
+	"log"
+	"net/http"
 
-    "github.com/gofiber/fiber/v2"
-    "github.com/gofiber/fiber/v2/middleware/logger"
-    "github.com/gofiber/fiber/v2/middleware/recover"
+	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v2/middleware/logger"
+	"github.com/gofiber/fiber/v2/middleware/recover"
 )
 
 type baseResponse struct {
-    Message string                 `json:"message"`
-    Data    map[string]interface{} `json:"data"`
+	Message string                 `json:"message"`
+	Data    map[string]interface{} `json:"data"`
 }
 
 func handle404Request(ctx *fiber.Ctx) error {
-    return ctx.Status(http.StatusNotFound).JSON(
-        baseResponse{
-            Message: "not found",
-            Data: map[string]interface{}{
-                "detail": "request resource not found",
-            },
-        },
-    )
+	return ctx.Status(http.StatusNotFound).JSON(
+		baseResponse{
+			Message: "not found",
+			Data: map[string]interface{}{
+				"detail": "request resource not found",
+			},
+		},
+	)
 }
 
 func indexHandler(ctx *fiber.Ctx) error {
-    return ctx.Status(http.StatusOK).JSON(
-        baseResponse{
-            Message: "http server is running with fiber framework",
-            Data:    map[string]interface{}{"created_by": "ARTM2000"},
-        },
-    )
+	return ctx.Status(http.StatusOK).JSON(
+		baseResponse{
+			Message: "http server is running with fiber framework",
+			Data:    map[string]interface{}{"created_by": "ARTM2000"},
+		},
+	)
 }
 
 func main() {
-    app := fiber.New(fiber.Config{
-        DisableStartupMessage: true,
-    })
+	app := fiber.New(fiber.Config{
+		DisableStartupMessage: true,
+	})
 
-    app.Use(recover.New(recover.Config{EnableStackTrace: true}))
-    app.Use(logger.New())
+	app.Use(recover.New(recover.Config{EnableStackTrace: true}))
+	app.Use(logger.New())
 
-    app.Get("/", indexHandler)
+	app.Get("/", indexHandler)
 
-    // not found routes handler should add at the end to catch any unhandled routes
-    app.Use(handle404Request)
+	// not found routes handler should add at the end to catch any unhandled routes
+	app.Use(handle404Request)
 
-    log.Default().Println("server listen on port 3000!")
-    err := app.Listen(":3000")
-    if err != nil {
-        log.Fatalf("server failed to start: %s", err.Error())
-    }
+	log.Default().Println("server listen on port 3000!")
+	err := app.Listen(":3000")
+	if err != nil {
+		log.Fatalf("server failed to start: %s", err.Error())
+	}
 }
 </code></pre>
 <p><a href="https://github.com/gofiber/fiber/tree/main"><code>fiber</code></a> framework is another popular Go HTTP framework with more than 33K stars at the time of writing this article. Fiber is written on the top of <code>fasthttp</code> which makes it extremely fast and performant. It also has built-in logger and panic recovery as middleware packages that help to better manage your project dependencies size. In addition, so many middlewares for different purposes are available that can easily adopted and configured by your project needs.</p>
 <p>As you can see, the same JSON serialization is available and the handler structure looks like <code>gin</code>. Fiber could also easily be integrated into external packages such as GORM or go-redis and any other packages. I recommend having a look at the <a href="https://docs.gofiber.io/">fiber documentation</a> for more information.</p>
 <h2 id="5echoframework">5. <code>echo</code> framework:</h2>
-<p>Here is the code: </p>
-<pre><code class="go language-go">package main
+<p>Here is the code:</p>
+<pre><code class="language-go">package main
 
 import (
-    "log"
-    "net/http"
+	"log"
+	"net/http"
 
-    "github.com/labstack/echo/v4"
-    "github.com/labstack/echo/v4/middleware"
+	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v4/middleware"
 )
 
 type baseResponse struct {
-    Message string                 `json:"message"`
-    Data    map[string]interface{} `json:"data"`
+	Message string                 `json:"message"`
+	Data    map[string]interface{} `json:"data"`
 }
 
 func handle404Request(ctx echo.Context) error {
-    return ctx.JSON(
-        http.StatusNotFound,
-        baseResponse{
-            Message: "not found",
-            Data: map[string]interface{}{
-                "detail": "request resource not found",
-            },
-        },
-    )
+	return ctx.JSON(
+		http.StatusNotFound,
+		baseResponse{
+			Message: "not found",
+			Data: map[string]interface{}{
+				"detail": "request resource not found",
+			},
+		},
+	)
 }
 
 func indexHandler(ctx echo.Context) error {
-    return ctx.JSON(http.StatusOK,
-        baseResponse{
-            Message: "http server is running with echo framework",
-            Data:    map[string]interface{}{"created_by": "ARTM2000"},
-        },
-    )
+	return ctx.JSON(http.StatusOK,
+		baseResponse{
+			Message: "http server is running with echo framework",
+			Data:    map[string]interface{}{"created_by": "ARTM2000"},
+		},
+	)
 }
 
 func main() {
-    app := echo.New()
+	app := echo.New()
 
-    app.Use(middleware.Logger())
-    app.Use(middleware.Recover())
+	app.Use(middleware.Logger())
+	app.Use(middleware.Recover())
 
-    app.GET("/", indexHandler)
-    app.RouteNotFound("/*", handle404Request)
+	app.GET("/", indexHandler)
+	app.RouteNotFound("/*", handle404Request)
 
-    log.Default().Println("server listen on port 3000!")
-    app.Logger.Fatal(app.Start(":3000"))
+	log.Default().Println("server listen on port 3000!")
+	app.Logger.Fatal(app.Start(":3000"))
 }
 </code></pre>
 <p><a href="https://github.com/labstack/echo"><code>echo</code></a> framework with more than 29K stars at the time is another well-known Go HTTP framework. At first look nothing is new, the syntax looks the same as the <code>gin</code> framework but its documentation is so much better and has so many use cases and examples to get the work done. It also supports HTTP2 by itself.</p>
@@ -460,7 +460,7 @@ func main() {
 </tbody>
 </table>
 <h2 id="conclusion">Conclusion:</h2>
-<p>Choosing the right framework depends on your specific needs and priorities. </p>
+<p>Choosing the right framework depends on your specific needs and priorities.</p>
 <ul>
 <li><strong>net/http</strong>: Ideal for simple applications where performance is not a critical concern and you value flexibility and control.</li>
 <li><strong>fasthttp</strong>: Best suited for high-performance applications with demanding latency requirements and resource constraints.</li>
@@ -470,6 +470,7 @@ func main() {
 </ul>
 <p>Ultimately, the best way to choose is to experiment with each framework and evaluate which aligns best with your project's goals and development style.</p>
 <p>If you want to explore more, have a look at the code explained <a href="https://github.com/ARTM2000/bfiles/tree/master/ways_to_create_http_server_in_go">here</a> on my GitHub page.</p>
+
                 </div>
                 <div class="social-wrapper"
                     style="display: flex; justify-content: center;"
