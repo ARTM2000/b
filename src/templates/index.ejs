@@ -1,28 +1,14 @@
 <%- include('head.ejs') %>
 <body>
-    <div class="container mt-4 p-3">
-        <div id="home-intro" class="w-100 p-2 sm-12 col-12">
-            <%- content.introduction %>
-        </div>
-        <div class="row">
-            <div class="col-12">
-                <div class="w-100 p-2 mt-3 mb-3" id="blog_list">
-                    <% if (posts.length === 0) { %>
-                     <h4 class="text-body-emphasis my-4 text-center">
-                        We'll come soon 😉
-                     </h4>
-                    <% } else { %>
-                    <div class="row">
-                        <% posts.forEach(post => { %>
-                            <!-- item list -->
-                            <%- include('post-item.ejs', { post: post }) %>
-                        <% }) %>
-                    </div>
-                    <% } %>
-                </div>
-            </div>
-        </div>
-    </div>
+    <%- include('header.ejs') %>
+    <main>
+        <section class="inset intro"><%- content.introduction %></section>
+        <%_ if (posts.length) { %>
+            <%- include('entries.ejs', { title: 'Engineering notebook' }) %>
+        <%_ } else { %>
+            <p class="inset empty">We'll come soon 😉</p>
+        <%_ } %>
+    </main>
     <%- include('footer.ejs') %>
 </body>
 </html>

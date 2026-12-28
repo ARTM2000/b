@@ -1,0 +1,7 @@
+<% if (post.categories.length) { -%>
+    <ul class="categories" aria-label="Topics">
+        <%_ for (const category of post.categories) { %>
+            <li dir="auto"><%= category.name %></li>
+        <%_ } %>
+    </ul>
+<% } -%>

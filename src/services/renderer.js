@@ -78,7 +78,16 @@ export class Renderer {
             const file = 'blog/' + filename(post, links);
             return {...post, file, url: content.domain + '/' + file};
         });
-        const cards = posts.map(p => ({...p, subTitle: preview(p.subTitle,20)}));
+        const numbered = posts.map((p, i) => ({
+            ...p,
+            number: String(posts.length - i).padStart(2, '0'),
+            displayDate: new Date(p.publishedAt).toLocaleDateString('en-GB', {
+                day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC',
+            }),
+        }));
+        const cards = numbered.map(p => ({
+            ...p, excerpt: p.subTitle.split(/(?<=\.)\s/)[0], subTitle: preview(p.subTitle,20),
+        }));
         const hidden = {...content, withRobotsIndex: false};
         const files = new Map();
         const render = async (file, template, data) => {
@@ -87,15 +96,17 @@ export class Renderer {
         };
         await render('index.html', 'index', {posts: cards});
         await render('404.html', '404', {content: hidden, posts: cards.slice(0,5)});
-        for (const [i,p] of posts.entries()) {
+        for (const [i,p] of numbered.entries()) {
             const subTitlePreview = preview(p.subTitle,30);
+            const body = markdown(p.body);
+            const minutes = Math.max(1, Math.round(body.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length / 210));
             const image = new URL(p.mainImage || content.metaImage, content.domain).href;
             const schema = {
                 '@context':'https://schema.org', '@type':'BlogPosting', headline:p.title,
                 url:p.url, image, datePublished:p.publishedAt, author:{'@type':'Person', name:p.user.name},
             };
             await render(p.file, 'post', {
-                post: {...p, body: markdown(p.body), subTitlePreview},
+                post: {...p, body, minutes, subTitlePreview},
                 content: {...content, pageTitle:p.title, metaTitle:p.title, metaUrl:p.url,
                     metaSubTitle:subTitlePreview, metaImage:image, schema},
                 prevPost:posts[i+1], nextPost:posts[i-1],

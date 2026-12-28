@@ -1,153 +1,40 @@
 <%- include('head.ejs') %>
 <body>
-    <div class="container mt-2 mb-5 p-3">
-        <div class="row">
-            <div class="col-md-9 col-lg-8 col-sm-12 mx-auto">
-                <% if (post.categories.length > 0) { %>
-                    <% post.categories.forEach((c, i) => { %>
-                        <div class="py-1 px-2 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;"><%= c.name %></div>
-                    <% }) %>
-                <% } %>
-                <h1 id="post-title" class="text-body-emphasis mt-3"><%= post.title %></h1>
-                <small class="text-body-secondary">
-                    <strong style="font-size: 15px;">Summary. </strong>
-                    <span id="summary-content" data-full="<%= post.subTitle %>"><%= post.subTitlePreview %> </span>
-                    <span><strong style="font-size: 15px;cursor: pointer;" id="summary-action">more</strong></span>
-                </small>
-                <%- include('author.ejs') %>
-                <div class="content mt-3">
-                    <%- post.body %>
-                </div>
-                <div class="social-wrapper"
-                    style="display: flex; justify-content: center;"
-                >
-                    <div 
-                    class="my-2 border border-2 d-inline-block pr-3 mx-auto"
-                    style="border-radius: 10px; cursor: pointer;"
-                    >
-                    <div 
-                        class="d-inline-block p-2 my-2" 
-                        style="border-radius: 10px; cursor: pointer;"
-                    >
-                        <div class="d-inline-block mx-2">
-                            <img 
-                                src="/img/linkedin-social.png" 
-                                alt="linkedin_share" 
-                                width="25px" 
-                                onclick="window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`)">
-                        </div>
-                        <div class="d-inline-block mx-2">
-                            <img 
-                                src="/img/twitter.png" 
-                                alt="twitter_share" 
-                                width="20px" 
-                                onclick="window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent('Check out this!')}`)">
-                        </div>
-                        <div class="d-inline-block mx-2">
-                            <img 
-                                src="/img/telegram.png" 
-                                alt="telegram_share" 
-                                width="25px"
-                                onclick="window.open(`https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent('Check out this!')}`)">
-                        </div>
-                    </div>
-                    <div class="d-inline-block my-2">|</div>
-                    <div class="d-inline-block">
-                        <% const shortLink = content.domain + '/l/?p=' + post.id; %>
-                        <p 
-                            id="post-link"
-                            class="d-inline-block my-2 py-2 px-2" 
-                            style="border-radius: 10px; cursor: pointer; width: 120px;"
-                            onclick="document.execCommand('copy')"
-                        >
-                            <img src="/img/copy.png" style="margin-right: 3px;" width="25px" alt="copy" /><span id="link"> Copy link</span>
-                        </p>
-                    </div>
-                </div>
-                </div>
-                <%- include('author.ejs') %>
-                <div class="row">
-                    <div class="col-12 col-md-6 my-3">
-                        <% if (!!prevPost) { %>
-                            <a href="<%= prevPost.url %>" style="text-decoration: none;">
-                                <div class="px-3 py-3 border border-1 text-body-emphasis" style="border-radius: 10px;">
-                                    <h5><%= prevPost.title %></h5>
-                                    <p class="my-1">&#171; Previous Post</p>
-                                </div>
-                            </a>
-                        <% } %>
-                    </div>
-                    <div class="col-12 col-md-6 my-3">
-                        <% if (!!nextPost) { %>
-                            <a href="<%= nextPost.url %>" style="text-decoration: none;">
-                                <div class="px-3 py-3 border border-1 text-body-emphasis" style="border-radius: 10px;">
-                                    <h5 style="text-align: right;"><%= nextPost.title %></h5>
-                                    <p class="my-1" style="text-align: right;">Next Post &#187;</p>
-                                </div>
-                            </a>
-                        <% } %>
-                    </div>
-                </div>
-                <%- include('back-to-home.ejs') %>
-            </div>
-        </div>
-    </div>
-    <script>
-        document.querySelectorAll(".content a").forEach(a => {
-            if (a.href.indexOf("<%= content.domain %>") > -1) {
-                a.rel = "follow"
-            } else {
-                a.target = "_blank";
-                a.rel = "nofollow";
-            }
-        });
-
-        document.querySelectorAll(".content blockquote").forEach(b => {
-            if (b.children.length > 1) {
-                const blockQuotes = []
-                for (let i = 0; i < b.children.length; i++) {
-                    const newB = document.createElement("blockquote")
-                    const ch = document.createElement(b.children[i].tagName.toLowerCase())
-                    ch.innerHTML = b.children[i].innerHTML;
-                    newB.appendChild(ch);
-                    blockQuotes.push(newB);
-                }
-
-                b.replaceWith(...blockQuotes);
-            }
-        });
-
-        document.getElementById('post-link').addEventListener('copy', (e) => {
-            e.preventDefault();
-            if (e.clipboardData) {
-                e.clipboardData.setData('text/plain', '<%- shortLink %>')
-                document.getElementById('link').innerText = " Copied!"
-                setTimeout(() => {
-                    document.getElementById('link').innerText = " Copy Link";
-                }, 1000)
-            }
-        });
-
-        document.querySelectorAll('.content img').forEach(img => {
-            const next = img.nextElementSibling;
-            if (!!next && next.tagName.toLowerCase() === "small") {
-                next.style = "display: block; font-size: 13px"
-                next.className += " text-body-secondary";
-            }
-        })
-
-        const fullSummary = document.getElementById("summary-content").dataset.full;
-        const previewSummary = document.getElementById("summary-content").textContent;
-        document.getElementById('summary-action').addEventListener('click', (e) => {
-            console.log(e.target.innerText);
-            if (e.target.innerText === 'more') {
-                document.getElementById('summary-content').innerText = fullSummary;
-                e.target.innerText = 'close';
-            } else {
-                document.getElementById('summary-content').innerText = previewSummary;
-                e.target.innerText = 'more';
-            }
-        })
-    </script>
+    <%- include('header.ejs') %>
+    <main>
+        <article>
+            <%- include('back-to-home.ejs') %>
+            <h1 id="post-title" dir="auto"><%= post.title %></h1>
+            <%- include('author.ejs') %>
+            <%- include('categories.ejs') %>
+            <%_ if (post.subTitle) { %>
+                <p class="lead" dir="auto" aria-label="Summary">
+                    <span id="summary-content" data-preview="<%= post.subTitlePreview %>"><%= post.subTitle %></span>
+                    <%_ if (post.subTitlePreview !== post.subTitle) { %>
+                        <button id="summary-action" aria-controls="summary-content" aria-expanded="true" hidden>Less</button>
+                    <%_ } %>
+                </p>
+            <%_ } %>
+            <div class="prose content"><%- post.body %></div>
+            <%_ const shareUrl = encodeURIComponent(post.url); %>
+            <nav class="share" aria-label="Share article">
+                <button id="post-link" data-link="<%= content.domain %>/l/?p=<%= post.id %>" aria-live="polite">Copy link</button>
+                <a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=<%= shareUrl %>">LinkedIn ↗</a>
+                <a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=<%= shareUrl %>&amp;text=Check%20out%20this!">Twitter ↗</a>
+                <a target="_blank" rel="noopener" href="https://t.me/share/url?url=<%= shareUrl %>&amp;text=Check%20out%20this!">Telegram ↗</a>
+            </nav>
+            <%- include('author.ejs') %>
+            <nav class="neighbors" aria-label="Adjacent posts">
+                <%_ if (prevPost) { %>
+                    <a rel="prev" href="/<%= prevPost.file %>"><small>← Previous Post</small><bdi><%= prevPost.title %></bdi></a>
+                <%_ } %>
+                <%_ if (nextPost) { %>
+                    <a rel="next" href="/<%= nextPost.file %>"><small>Next Post →</small><bdi><%= nextPost.title %></bdi></a>
+                <%_ } %>
+            </nav>
+            <%- include('back-to-home.ejs') %>
+        </article>
+    </main>
     <%- include('footer.ejs') %>
 </body>
+</html>

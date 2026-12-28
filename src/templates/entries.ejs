@@ -1,0 +1,8 @@
+<div class="inset caption">
+    <b><%= title %></b>
+    <label><input type="checkbox" id="previews"> Show previews</label>
+    <span><%= String(posts.length).padStart(2, '0') %> <%= posts.length === 1 ? 'entry' : 'entries' %></span>
+</div>
+<% posts.forEach((post, i) => { %>
+    <%- include('post-item.ejs', { post, latest: i === 0 }) %>
+<% }) %>

@@ -1,8 +1,8 @@
 <%- include('head.ejs') %>
 <body>
-    <div class="container my-5">
+    <main class="inset missing">
         <h5>Redirecting...</h5>
-    </div>
+    </main>
     <script>
         const id = new URLSearchParams(location.search).get('p');
         const links = <%- JSON.stringify(postsMap).replace(/</g, '\\u003c') %>;

@@ -1,7 +1,10 @@
 <%- include('head.ejs') %>
 <body>
-    <div class="container my-5">
-        <pre class="mt-1 mb-2 col-12 mx-auto">
+    <%- include('header.ejs') %>
+    <main>
+        <section class="inset missing">
+            <h1>Page not found</h1>
+            <pre aria-hidden="true">
             <code class="bash language-bash">
 #!/usr/bin/env bash
 #
@@ -19,19 +22,12 @@
 #                    
             </code>
         </pre>
-        <div class="col-12 mx-auto">
-            <% if (posts.length > 0) { %>
-            <h4 class="text-body-emphasis mb-4">Here is other available contents: </h4>
-            <div class="row">
-                <% posts.forEach(post => { %>
-                <!-- item list -->
-                <%- include('post-item.ejs', { post: post }) %>
-                <% }) %>
-            </div>
-            <% } %>
             <%- include('back-to-home.ejs') %>
-        </div>
-    </div>
+        </section>
+        <%_ if (posts.length) { %>
+            <%- include('entries.ejs', { title: 'Recent writing' }) %>
+        <%_ } %>
+    </main>
     <%- include('footer.ejs') %>
 </body>
 </html>

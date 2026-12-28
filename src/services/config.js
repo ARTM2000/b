@@ -46,7 +46,8 @@ export class Config {
         const content = {}
         // use this way for fields declaration
         content.introduction = data.content.introduction
-        content.pageTitle = data.content.page_title
+        content.siteTitle = data.content.page_title
+        content.pageTitle = content.siteTitle
         content.metaTitle = data.content.page_title
         content.metaImage = '/img/MetaReadme-cover-2.png';
         content.metaUrl = data.domain;

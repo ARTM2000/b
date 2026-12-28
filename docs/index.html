@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://m8e.ir/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://m8e.ir/css/bootstrap.rtl.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    <script src="https://m8e.ir/js/bootstrap.bundle.min.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- <link rel="stylesheet" href="https://m8e.ir/css/root.css"> -->
+    <script>
+        const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+        let chosenTheme;
+        try { chosenTheme = localStorage.getItem('m8e-notebook-mode'); } catch {}
+        document.documentElement.dataset.theme = chosenTheme || (systemTheme.matches ? 'dark' : 'light');
+    </script>
     <link rel="stylesheet" href="/css/root.css">
-    <link rel="stylesheet" href="https://m8e.ir/css/default.min.css">
-    <link rel="stylesheet" href="https://m8e.ir/css/github-dark.min.css">
-    <script src="https://m8e.ir/js/highlight.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <link rel="stylesheet" id="code-light" href="/css/default.min.css">
+    <link rel="stylesheet" id="code-dark" href="/css/github-dark.min.css">
+    <script defer src="/js/highlight.min.js"></script>
+    <script defer src="/js/notebook.js"></script>
     <link rel="alternate" type="application/rss+xml" href="https://m8e.ir/feed.xml">
-    
-    
+
+
     <link rel="canonical" href="https://m8e.ir">
     <meta name="robots" content="index,follow" />
-    
+
     <meta name="description" content="MetaReadMe" />
     <meta property="og:title" content="MetaReadMe" />
     <meta property="og:type" content="website" />
@@ -45,208 +45,199 @@
         gtag('config', 'G-8DRQJK9YQB');
     </script>
 </head>
-<body>
-    <div class="container mt-4 p-3">
-        <div id="home-intro" class="w-100 p-2 sm-12 col-12">
-            <h2 id="_metareadme_"><em>META-README</em></h2>
-<h3 id="letsdiscoverstoriestogether">Let's discover stories together!</h3>
 
+<body>
+    <header>
+    <a class="brand" href="/"><svg viewBox="0 0 66 44" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"><path d="M3 35V10l10 9 9-9v25M53 10H63M53 10v25h10M53 22h9 M30 10h15v25H30z M30 22h15"/></svg>MetaReadMe</a>
+    <nav>
+        <a href="/">Writing</a>
+        <a class="rss" href="/feed.xml">RSS ↗</a>
+        <div class="switch" role="group" aria-label="Reading theme">
+            <button data-mode="light" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><span>Light</span></button>
+            <button data-mode="dark" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></svg><span>Dark</span></button>
         </div>
-        <div class="row">
-            <div class="col-12">
-                <div class="w-100 p-2 mt-3 mb-3" id="blog_list">
-                    
-                    <div class="row">
-                        
-                            <!-- item list -->
-                            <div class="col-12 col-md-6 col-lg-6 col-xl-4">
-    <div class="card mt-2 mb-3" style="border-radius: 10px; overflow: hidden;">
-        <a href="https://m8e.ir/blog/3384535739-use-hibernate-second-level-cache-with-redis.html" rel="follow" style="text-decoration: none; cursor: pointer;">
-            
-            <img src="https://github.com/user-attachments/assets/a3aa708f-4b1f-48fa-94b9-0181623c0cdb" alt="" loading="lazy" style="width: 100%; height: 250px; object-fit: cover;">
-            
-            <div class="card-body">
-                <small class="text-body-secondary" >2025-09-05</small><br/>
-                <h4 class="card-title text-body-emphasis mt-2">Use Hibernate second level cache with redis</h4>
-                <p class="card-text text-body-secondary mb-1" style="min-height: 109px;">Hibernate comes with a powerful caching mechanism that can dramatically cut down on database queries when used correctly. By default, ...</p>
-                <p class="cart-text text-body-emphasis mt-1 mb-2">Read more &#8594;</p>
-                
-                    
-                         <div class="py-1 px-2 mb-1 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">software design</div>
-                    
-                         <div class="py-1 px-2 mb-1 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">system maintenance</div>
-                    
-                         <div class="py-1 px-2 mb-1 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">software development</div>
-                    
-                
-            </div>
-        </a>
-    </div>
+    </nav>
+</header>
+
+    <main>
+        <section class="inset intro"><h1 id="hiimalireza">Hi, I’m <em>Alireza.</em></h1>
+<p>These are my notes on designing software, running it, and knowing when to change it.</p>
+</section>
+
+            <div class="inset caption">
+    <b>Engineering notebook</b>
+    <label><input type="checkbox" id="previews"> Show previews</label>
+    <span>06 entries</span>
 </div>
-                        
-                            <!-- item list -->
-                            <div class="col-12 col-md-6 col-lg-6 col-xl-4">
-    <div class="card mt-2 mb-3" style="border-radius: 10px; overflow: hidden;">
-        <a href="https://m8e.ir/blog/2536308343-5-ways-to-create-an-http-server-in-golang.html" rel="follow" style="text-decoration: none; cursor: pointer;">
-            
-            <img src="https://github.com/user-attachments/assets/00500c45-f078-4f1a-a87e-b46100490372" alt="" loading="lazy" style="width: 100%; height: 250px; object-fit: cover;">
-            
-            <div class="card-body">
-                <small class="text-body-secondary" >2024-09-27</small><br/>
-                <h4 class="card-title text-body-emphasis mt-2">5 ways to create an HTTP server in Golang</h4>
-                <p class="card-text text-body-secondary mb-1" style="min-height: 109px;">Since Go was released, it has gotten better, and more tools and frameworks created for different purposes that make Go ...</p>
-                <p class="cart-text text-body-emphasis mt-1 mb-2">Read more &#8594;</p>
-                
-                    
-                         <div class="py-1 px-2 mb-1 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">software design</div>
-                    
-                         <div class="py-1 px-2 mb-1 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">software development</div>
-                    
-                
-            </div>
-        </a>
-    </div>
-</div>
-                        
-                            <!-- item list -->
-                            <div class="col-12 col-md-6 col-lg-6 col-xl-4">
-    <div class="card mt-2 mb-3" style="border-radius: 10px; overflow: hidden;">
-        <a href="https://m8e.ir/blog/2397766859-don&#39;t-treat-technical-design-document-as-a-dilemma.html" rel="follow" style="text-decoration: none; cursor: pointer;">
-            
-            <img src="https://github.com/user-attachments/assets/54a20726-5e21-4250-9e4d-6c2ed8689eb3" alt="" loading="lazy" style="width: 100%; height: 250px; object-fit: cover;">
-            
-            <div class="card-body">
-                <small class="text-body-secondary" >2024-08-15</small><br/>
-                <h4 class="card-title text-body-emphasis mt-2">Don&#39;t treat technical design document as a dilemma!</h4>
-                <p class="card-text text-body-secondary mb-1" style="min-height: 109px;">The discussed content highlights the importance of documentation in software development, stressing its role in project clarity and success. While ...</p>
-                <p class="cart-text text-body-emphasis mt-1 mb-2">Read more &#8594;</p>
-                
-                    
-                         <div class="py-1 px-2 mb-1 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">software design</div>
-                    
-                         <div class="py-1 px-2 mb-1 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">system maintenance</div>
-                    
-                
-            </div>
-        </a>
-    </div>
-</div>
-                        
-                            <!-- item list -->
-                            <div class="col-12 col-md-6 col-lg-6 col-xl-4">
-    <div class="card mt-2 mb-3" style="border-radius: 10px; overflow: hidden;">
-        <a href="https://m8e.ir/blog/2363433053-when-should-and-should-not-refactor.html" rel="follow" style="text-decoration: none; cursor: pointer;">
-            
-            <img src="https://github.com/user-attachments/assets/bbdc1430-4cb0-4673-8a8c-ba5551b2a96a" alt="" loading="lazy" style="width: 100%; height: 250px; object-fit: cover;">
-            
-            <div class="card-body">
-                <small class="text-body-secondary" >2024-07-18</small><br/>
-                <h4 class="card-title text-body-emphasis mt-2">When should and should not REFACTOR?</h4>
-                <p class="card-text text-body-secondary mb-1" style="min-height: 109px;">The article discusses the importance of understanding the project complexity matrix for effective project management. It highlights the benefits and ...</p>
-                <p class="cart-text text-body-emphasis mt-1 mb-2">Read more &#8594;</p>
-                
-                    
-                         <div class="py-1 px-2 mb-1 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">cloud</div>
-                    
-                         <div class="py-1 px-2 mb-1 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">system maintenance</div>
-                    
-                
-            </div>
-        </a>
-    </div>
-</div>
-                        
-                            <!-- item list -->
-                            <div class="col-12 col-md-6 col-lg-6 col-xl-4">
-    <div class="card mt-2 mb-3" style="border-radius: 10px; overflow: hidden;">
-        <a href="https://m8e.ir/blog/2345716869-you-want-to-create-a-saas-here-is-important-key-factors-part2.html" rel="follow" style="text-decoration: none; cursor: pointer;">
-            
-            <img src="https://github.com/ARTM2000/b/assets/50656840/9d6750f5-b579-4bc4-a620-c01602f70d49" alt="" loading="lazy" style="width: 100%; height: 250px; object-fit: cover;">
-            
-            <div class="card-body">
-                <small class="text-body-secondary" >2024-06-14</small><br/>
-                <h4 class="card-title text-body-emphasis mt-2">You want to create a SaaS? here is important key factors - part2</h4>
-                <p class="card-text text-body-secondary mb-1" style="min-height: 109px;">Explore vital factors for building robust SaaS apps. Learn about stateless processes, port binding, concurrency, disposability, dev/prod parity, logs, and ...</p>
-                <p class="cart-text text-body-emphasis mt-1 mb-2">Read more &#8594;</p>
-                
-                    
-                         <div class="py-1 px-2 mb-1 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">methodology</div>
-                    
-                         <div class="py-1 px-2 mb-1 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">SaaS</div>
-                    
-                         <div class="py-1 px-2 mb-1 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">cloud</div>
-                    
-                
-            </div>
-        </a>
-    </div>
-</div>
-                        
-                            <!-- item list -->
-                            <div class="col-12 col-md-6 col-lg-6 col-xl-4">
-    <div class="card mt-2 mb-3" style="border-radius: 10px; overflow: hidden;">
-        <a href="https://m8e.ir/blog/2328841453-you-want-to-create-a-saas-here-is-important-key-factors-part1.html" rel="follow" style="text-decoration: none; cursor: pointer;">
-            
-            <img src="https://github.com/ARTM2000/b/assets/50656840/9d6750f5-b579-4bc4-a620-c01602f70d49" alt="" loading="lazy" style="width: 100%; height: 250px; object-fit: cover;">
-            
-            <div class="card-body">
-                <small class="text-body-secondary" >2024-06-03</small><br/>
-                <h4 class="card-title text-body-emphasis mt-2">You want to create a SaaS? here is important key factors - part1</h4>
-                <p class="card-text text-body-secondary mb-1" style="min-height: 109px;">Software as a Service (SaaS) is a cloud-based software model that delivers applications to end-users through an internet browser. SaaS ...</p>
-                <p class="cart-text text-body-emphasis mt-1 mb-2">Read more &#8594;</p>
-                
-                    
-                         <div class="py-1 px-2 mb-1 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">methodology</div>
-                    
-                         <div class="py-1 px-2 mb-1 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">SaaS</div>
-                    
-                         <div class="py-1 px-2 mb-1 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">cloud</div>
-                    
-                
-            </div>
-        </a>
-    </div>
-</div>
-                        
-                    </div>
-                    
-                </div>
-            </div>
+
+    <a class="entry" href="/blog/3384535739-use-hibernate-second-level-cache-with-redis.html">
+    <span class="number">06</span>
+    <div>
+        <h2 dir="auto">Use Hibernate second level cache with redis</h2>
+
+            <p dir="auto" class="excerpt">Hibernate comes with a powerful caching mechanism that can dramatically cut down on database queries when used correctly.</p>
+
+        <div class="preview">
+
+                <img src="https://github.com/user-attachments/assets/a3aa708f-4b1f-48fa-94b9-0181623c0cdb" alt="" loading="lazy">
+
+            <p dir="auto">Hibernate comes with a powerful caching mechanism that can dramatically cut down on database queries when used correctly. By default, ...</p>
+                <ul class="categories" aria-label="Topics">
+
+            <li dir="auto">software design</li>
+
+            <li dir="auto">system maintenance</li>
+
+            <li dir="auto">software development</li>
+
+    </ul>
+
+            <span>Read more →</span>
         </div>
     </div>
+    <time datetime="2025-09-05T15:49:45Z">05 Sept 2025</time>
+</a>
+
+
+    <a class="entry" href="/blog/2536308343-5-ways-to-create-an-http-server-in-golang.html">
+    <span class="number">05</span>
+    <div>
+        <h2 dir="auto">5 ways to create an HTTP server in Golang</h2>
+
+        <div class="preview">
+
+                <img src="https://github.com/user-attachments/assets/00500c45-f078-4f1a-a87e-b46100490372" alt="" loading="lazy">
+
+            <p dir="auto">Since Go was released, it has gotten better, and more tools and frameworks created for different purposes that make Go ...</p>
+                <ul class="categories" aria-label="Topics">
+
+            <li dir="auto">software design</li>
+
+            <li dir="auto">software development</li>
+
+    </ul>
+
+            <span>Read more →</span>
+        </div>
+    </div>
+    <time datetime="2024-09-27T14:52:42Z">27 Sept 2024</time>
+</a>
+
+
+    <a class="entry" href="/blog/2397766859-don&#39;t-treat-technical-design-document-as-a-dilemma.html">
+    <span class="number">04</span>
+    <div>
+        <h2 dir="auto">Don&#39;t treat technical design document as a dilemma!</h2>
+
+        <div class="preview">
+
+                <img src="https://github.com/user-attachments/assets/54a20726-5e21-4250-9e4d-6c2ed8689eb3" alt="" loading="lazy">
+
+            <p dir="auto">The discussed content highlights the importance of documentation in software development, stressing its role in project clarity and success. While ...</p>
+                <ul class="categories" aria-label="Topics">
+
+            <li dir="auto">software design</li>
+
+            <li dir="auto">system maintenance</li>
+
+    </ul>
+
+            <span>Read more →</span>
+        </div>
+    </div>
+    <time datetime="2024-08-15T15:47:38Z">15 Aug 2024</time>
+</a>
+
+
+    <a class="entry" href="/blog/2363433053-when-should-and-should-not-refactor.html">
+    <span class="number">03</span>
+    <div>
+        <h2 dir="auto">When should and should not REFACTOR?</h2>
+
+        <div class="preview">
+
+                <img src="https://github.com/user-attachments/assets/bbdc1430-4cb0-4673-8a8c-ba5551b2a96a" alt="" loading="lazy">
+
+            <p dir="auto">The article discusses the importance of understanding the project complexity matrix for effective project management. It highlights the benefits and ...</p>
+                <ul class="categories" aria-label="Topics">
+
+            <li dir="auto">cloud</li>
+
+            <li dir="auto">system maintenance</li>
+
+    </ul>
+
+            <span>Read more →</span>
+        </div>
+    </div>
+    <time datetime="2024-07-18T20:08:36Z">18 Jul 2024</time>
+</a>
+
+
+    <a class="entry" href="/blog/2345716869-you-want-to-create-a-saas-here-is-important-key-factors-part2.html">
+    <span class="number">02</span>
+    <div>
+        <h2 dir="auto">You want to create a SaaS? here is important key factors - part2</h2>
+
+        <div class="preview">
+
+                <img src="https://github.com/ARTM2000/b/assets/50656840/9d6750f5-b579-4bc4-a620-c01602f70d49" alt="" loading="lazy">
+
+            <p dir="auto">Explore vital factors for building robust SaaS apps. Learn about stateless processes, port binding, concurrency, disposability, dev/prod parity, logs, and ...</p>
+                <ul class="categories" aria-label="Topics">
+
+            <li dir="auto">methodology</li>
+
+            <li dir="auto">SaaS</li>
+
+            <li dir="auto">cloud</li>
+
+    </ul>
+
+            <span>Read more →</span>
+        </div>
+    </div>
+    <time datetime="2024-06-14T18:41:04Z">14 Jun 2024</time>
+</a>
+
+
+    <a class="entry" href="/blog/2328841453-you-want-to-create-a-saas-here-is-important-key-factors-part1.html">
+    <span class="number">01</span>
+    <div>
+        <h2 dir="auto">You want to create a SaaS? here is important key factors - part1</h2>
+
+        <div class="preview">
+
+                <img src="https://github.com/ARTM2000/b/assets/50656840/9d6750f5-b579-4bc4-a620-c01602f70d49" alt="" loading="lazy">
+
+            <p dir="auto">Software as a Service (SaaS) is a cloud-based software model that delivers applications to end-users through an internet browser. SaaS ...</p>
+                <ul class="categories" aria-label="Topics">
+
+            <li dir="auto">methodology</li>
+
+            <li dir="auto">SaaS</li>
+
+            <li dir="auto">cloud</li>
+
+    </ul>
+
+            <span>Read more →</span>
+        </div>
+    </div>
+    <time datetime="2024-06-03T18:08:21Z">03 Jun 2024</time>
+</a>
+
+
+
+
+    </main>
     <footer>
-	<div class="container mt-5">
-		<hr />
-        <div class="row my-4 px-1">
-            <div class="col-12">
-                <code class="text-body-emphasis">Created with ☕. Powered by GitHub</code>
-            </div>
-        </div>
-        <div class="d-inline-block px-2">
-            <a href="https://github.com/ARTM2000" target="_blank">
-                <img src="https://m8e.ir/img/github-mark-white.png" width="30px" alt="github" />
-            </a>
-        </div>
-        <div class="d-inline-block px-2">
-            <a href="https://linkedin.com/in/alirezatanoomandian" target="_blank">
-                <img src="https://m8e.ir/img/linkedin.png" width="30px" alt="linkedin" />
-            </a>
-        </div>
-        <br><br><br><br><br>
-	</div>
-	<script defer>
-		hljs.highlightAll();
-	</script>
-	<script defer>
-		// const darkModeActive = document.querySelector('html').dataset.bsTheme === 'dark'
-		document.querySelectorAll("table").forEach((element) => {
-			element.className +=
-				" table table-striped table-bordered border border-3";
-		});
-		document.querySelectorAll("tbody").forEach((element) => {
-			element.className += " table-group-divider";
-		});
-	</script>
+    <span>Alireza Tanoomandian · Created with ☕. Powered by GitHub</span>
+    <nav>
+        <a href="https://github.com/ARTM2000">GitHub ↗</a>
+        <a href="https://linkedin.com/in/alirezatanoomandian">LinkedIn ↗</a>
+        <a href="/feed.xml">RSS ↗</a>
+    </nav>
 </footer>
 
 </body>

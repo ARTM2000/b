@@ -98,3 +98,39 @@ test('Markdown keeps published heading IDs and GitHub formatting', async t => {
     assert.ok(html.includes('🚀') && html.includes('<table>'));
     assert.match(html, /<code class="language-js">/);
 });
+
+test('notebook pages retain discovery, preview, sharing and navigation features', async t => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blog-'));
+    t.after(() => fs.rmSync(root, {recursive:true, force:true}));
+    const items = Array.from({length: 7}, (_, i) => ({
+        ...issue(i + 1, i + 1),
+        title: 'Article ' + (i + 1) + ' [' + 'summary '.repeat(34) + ']',
+        body: '![Cover](https://example.org/cover.png)\n\n## Section',
+        labels: [{id: 5, name: 'engineering', color: 'ffaa00'}],
+    }));
+    const blog = new BlogPosts(config, async () => Response.json(items));
+    await new Renderer(blog, config, root).build();
+    const read = file => fs.readFileSync(path.join(root, 'docs', file), 'utf8');
+    const home = read('index.html');
+    const post = read('blog/6-article-6.html');
+    const missing = read('404.html');
+    for (const html of [home, post, missing]) {
+        assert.match(html, /class="brand"[^>]*>.*My Personal Blog<\/a>/s);
+        for (const part of ['data-mode="light"', 'data-mode="dark"', 'prefers-color-scheme',
+            'application/rss+xml', 'site.webmanifest', 'googletagmanager.com', 'github.com/ARTM2000',
+            'linkedin.com/in/alirezatanoomandian', '/js/notebook.js']) {
+            assert.ok(html.includes(part), part);
+        }
+    }
+    assert.equal(home.match(/class="entry"/g).length, 7);
+    assert.equal(missing.match(/class="entry"/g).length, 5);
+    assert.ok(missing.includes('noindex,nofollow'));
+    for (const part of ['Show previews', 'https://example.org/cover.png', 'engineering', 'Read more', '07 entries']) {
+        assert.ok(home.includes(part), part);
+    }
+    for (const part of ['summary-action','summary-content','linkedin.com/sharing','twitter.com/intent',
+        't.me/share','/l/?p=6','Previous Post','Next Post','/js/highlight.min.js','engineering',
+        '5-article-5.html','7-article-7.html','BlogPosting']) assert.ok(post.includes(part), part);
+    assert.ok(read('l/index.html').includes('6-article-6.html'));
+    assert.equal(JSON.parse(read('data.json')).posts.length, 7);
+});

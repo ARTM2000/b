@@ -1,30 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="<%= content.domain %>/css/bootstrap.min.css">
-    <link rel="stylesheet" href="<%= content.domain %>/css/bootstrap.rtl.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    <script src="<%= content.domain %>/js/bootstrap.bundle.min.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- <link rel="stylesheet" href="<%= content.domain %>/css/root.css"> -->
+    <script>
+        const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+        let chosenTheme;
+        try { chosenTheme = localStorage.getItem('m8e-notebook-mode'); } catch {}
+        document.documentElement.dataset.theme = chosenTheme || (systemTheme.matches ? 'dark' : 'light');
+    </script>
     <link rel="stylesheet" href="/css/root.css">
-    <link rel="stylesheet" href="<%= content.domain %>/css/default.min.css">
-    <link rel="stylesheet" href="<%= content.domain %>/css/github-dark.min.css">
-    <script src="<%= content.domain %>/js/highlight.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <link rel="stylesheet" id="code-light" href="/css/default.min.css">
+    <link rel="stylesheet" id="code-dark" href="/css/github-dark.min.css">
+    <script defer src="/js/highlight.min.js"></script>
+    <script defer src="/js/notebook.js"></script>
     <link rel="alternate" type="application/rss+xml" href="<%= content.domain %>/feed.xml">
-    <% if (content.schema) { %>
+    <%_ if (content.schema) { %>
     <script type="application/ld+json"><%- JSON.stringify(content.schema).replace(/</g, '\\u003c') %></script>
-    <% } %>
-    <% if (content.withRobotsIndex) { %>
+    <%_ } %>
+    <%_ if (content.withRobotsIndex) { %>
     <link rel="canonical" href="<%= content.metaUrl %>">
     <meta name="robots" content="index,follow" />
-    <% } else { %>
+    <%_ } else { %>
     <meta name="robots" content="noindex,nofollow" />
-    <% } %>
+    <%_ } %>
     <meta name="description" content="<%= content.metaSubTitle || content.metaTitle %>" />
     <meta property="og:title" content="<%= content.metaTitle %>" />
     <meta property="og:type" content="<%= content.schema ? 'article' : 'website' %>" />

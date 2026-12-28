@@ -1,28 +1,28 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://m8e.ir/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://m8e.ir/css/bootstrap.rtl.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    <script src="https://m8e.ir/js/bootstrap.bundle.min.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- <link rel="stylesheet" href="https://m8e.ir/css/root.css"> -->
+    <script>
+        const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+        let chosenTheme;
+        try { chosenTheme = localStorage.getItem('m8e-notebook-mode'); } catch {}
+        document.documentElement.dataset.theme = chosenTheme || (systemTheme.matches ? 'dark' : 'light');
+    </script>
     <link rel="stylesheet" href="/css/root.css">
-    <link rel="stylesheet" href="https://m8e.ir/css/default.min.css">
-    <link rel="stylesheet" href="https://m8e.ir/css/github-dark.min.css">
-    <script src="https://m8e.ir/js/highlight.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <link rel="stylesheet" id="code-light" href="/css/default.min.css">
+    <link rel="stylesheet" id="code-dark" href="/css/github-dark.min.css">
+    <script defer src="/js/highlight.min.js"></script>
+    <script defer src="/js/notebook.js"></script>
     <link rel="alternate" type="application/rss+xml" href="https://m8e.ir/feed.xml">
-    
+
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"You want to create a SaaS? here is important key factors - part2","url":"https://m8e.ir/blog/2345716869-you-want-to-create-a-saas-here-is-important-key-factors-part2.html","image":"https://github.com/ARTM2000/b/assets/50656840/9d6750f5-b579-4bc4-a620-c01602f70d49","datePublished":"2024-06-14T18:41:04Z","author":{"@type":"Person","name":"Alireza Tanoomandian"}}</script>
-    
-    
+
+
     <link rel="canonical" href="https://m8e.ir/blog/2345716869-you-want-to-create-a-saas-here-is-important-key-factors-part2.html">
     <meta name="robots" content="index,follow" />
-    
+
     <meta name="description" content="Explore vital factors for building robust SaaS apps. Learn about stateless processes, port binding, concurrency, disposability, dev/prod parity, logs, and admin tasks. These practices ensure scalability, fast startup/shutdown, consistent environments, ..." />
     <meta property="og:title" content="You want to create a SaaS? here is important key factors - part2" />
     <meta property="og:type" content="article" />
@@ -47,39 +47,53 @@
         gtag('config', 'G-8DRQJK9YQB');
     </script>
 </head>
+
 <body>
-    <div class="container mt-2 mb-5 p-3">
-        <div class="row">
-            <div class="col-md-9 col-lg-8 col-sm-12 mx-auto">
-                
-                    
-                        <div class="py-1 px-2 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">methodology</div>
-                    
-                        <div class="py-1 px-2 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">SaaS</div>
-                    
-                        <div class="py-1 px-2 d-inline-block text-body-secondary" style="background-color: #0000002f; border-radius: 6px;">cloud</div>
-                    
-                
-                <h1 id="post-title" class="text-body-emphasis mt-3">You want to create a SaaS? here is important key factors - part2</h1>
-                <small class="text-body-secondary">
-                    <strong style="font-size: 15px;">Summary. </strong>
-                    <span id="summary-content" data-full="Explore vital factors for building robust SaaS apps. Learn about stateless processes, port binding, concurrency, disposability, dev/prod parity, logs, and admin tasks. These practices ensure scalability, fast startup/shutdown, consistent environments, effective logging, and streamlined administration. Implement them to strengthen your software as a service projects. Stay tuned for more insights on the remaining factors!">Explore vital factors for building robust SaaS apps. Learn about stateless processes, port binding, concurrency, disposability, dev/prod parity, logs, and admin tasks. These practices ensure scalability, fast startup/shutdown, consistent environments, ... </span>
-                    <span><strong style="font-size: 15px;cursor: pointer;" id="summary-action">more</strong></span>
-                </small>
-                <a href="https://github.com/ARTM2000" style="text-decoration: none;" target="_blank" rel="follow">
-    <div class="row mt-4 mb-2 ml-2">
-        <div class="col-2 col-sm-2 col-lg-1 px-1">
-            <img class="d-block" src="https://avatars.githubusercontent.com/u/50656840?v=4" width="55px" style="border-radius: 30px; margin-left: 10px;" />
+    <header>
+    <a class="brand" href="/"><svg viewBox="0 0 66 44" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"><path d="M3 35V10l10 9 9-9v25M53 10H63M53 10v25h10M53 22h9 M30 10h15v25H30z M30 22h15"/></svg>MetaReadMe</a>
+    <nav>
+        <a href="/">Writing</a>
+        <a class="rss" href="/feed.xml">RSS ↗</a>
+        <div class="switch" role="group" aria-label="Reading theme">
+            <button data-mode="light" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><span>Light</span></button>
+            <button data-mode="dark" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></svg><span>Dark</span></button>
         </div>
-        <div class="col-9 px-3 px-sm-1 px-md-1 px-lg-4 px-xl-1">
-            <p class="text-body-secondary my-0 mx-md-0" style="font-size: 18px;">Alireza Tanoomandian</p>
-            <small class="text-body-secondary" >2024-06-14</small>
-        </div>
-    </div>
-</a>
-<hr>
-                <div class="content mt-3">
-                    <p><img src="https://github.com/ARTM2000/b/assets/50656840/9d6750f5-b579-4bc4-a620-c01602f70d49" alt="saas-main-cover" /></p>
+    </nav>
+</header>
+
+    <main>
+        <article>
+            <a class="back" href="/">← All notes</a>
+
+            <h1 id="post-title" dir="auto">You want to create a SaaS? here is important key factors - part2</h1>
+            <div class="meta">
+    <a href="https://github.com/ARTM2000" target="_blank" rel="noopener">
+        <img src="https://avatars.githubusercontent.com/u/50656840?v=4" width="32" height="32" alt="">
+        Alireza Tanoomandian
+    </a>
+    <time datetime="2024-06-14T18:41:04Z">14 Jun 2024</time>
+    <span>7 min read</span>
+</div>
+
+                <ul class="categories" aria-label="Topics">
+
+            <li dir="auto">methodology</li>
+
+            <li dir="auto">SaaS</li>
+
+            <li dir="auto">cloud</li>
+
+    </ul>
+
+
+                <p class="lead" dir="auto" aria-label="Summary">
+                    <span id="summary-content" data-preview="Explore vital factors for building robust SaaS apps. Learn about stateless processes, port binding, concurrency, disposability, dev/prod parity, logs, and admin tasks. These practices ensure scalability, fast startup/shutdown, consistent environments, ...">Explore vital factors for building robust SaaS apps. Learn about stateless processes, port binding, concurrency, disposability, dev/prod parity, logs, and admin tasks. These practices ensure scalability, fast startup/shutdown, consistent environments, effective logging, and streamlined administration. Implement them to strengthen your software as a service projects. Stay tuned for more insights on the remaining factors!</span>
+
+                        <button id="summary-action" aria-controls="summary-content" aria-expanded="true" hidden>Less</button>
+
+                </p>
+
+            <div class="prose content"><p><img src="https://github.com/ARTM2000/b/assets/50656840/9d6750f5-b579-4bc4-a620-c01602f70d49" alt="saas-main-cover" /></p>
 <p>As discussed in a previous <a href="https://m8e.ir/blog/2328841453-you-want-to-create-a-saas-here-is-important-key-factors-part1.html">post</a>, we talk about <em>"What is SaaS?"</em> and its <em>pros &amp; cons</em>. After all, we continued by talking about factors and practices that a <strong>SaaS application</strong> should have and introduced <em><a href="https://12factor.net/">The Twelve Factors app</a></em> and <em><a href="https://domenicoluciani.com/2021/10/30/15-factor-app.html">15 factors app</a></em> along together.</p>
 <p>Here we continue to explain remained factors:</p>
 <h3 id="6processes">6. Processes</h3>
@@ -165,187 +179,43 @@
 <p>These processes should be run in a similar environment as the regular long-running process that ships with the same codebase and config on the same release version. In local development, developers run the one-off admin processes inside the shell command at the codebase directory, and on production, they will use SSH or other remote command execution mechanisms to access the execution environment for running the process.</p>
 <h2 id="thatsalltwelvefactors">That's all twelve factors</h2>
 <p>We discussed the 12 Factors app in the current and previous posts and explained them precisely to make you familiar with the facts and practices that make software development core characteristics of the software as a service. But there are three more factors that we will explore together in the future. I hope you find this content helpful and use the practices in your future projects!</p>
+</div>
 
-                </div>
-                <div class="social-wrapper"
-                    style="display: flex; justify-content: center;"
-                >
-                    <div 
-                    class="my-2 border border-2 d-inline-block pr-3 mx-auto"
-                    style="border-radius: 10px; cursor: pointer;"
-                    >
-                    <div 
-                        class="d-inline-block p-2 my-2" 
-                        style="border-radius: 10px; cursor: pointer;"
-                    >
-                        <div class="d-inline-block mx-2">
-                            <img 
-                                src="/img/linkedin-social.png" 
-                                alt="linkedin_share" 
-                                width="25px" 
-                                onclick="window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`)">
-                        </div>
-                        <div class="d-inline-block mx-2">
-                            <img 
-                                src="/img/twitter.png" 
-                                alt="twitter_share" 
-                                width="20px" 
-                                onclick="window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent('Check out this!')}`)">
-                        </div>
-                        <div class="d-inline-block mx-2">
-                            <img 
-                                src="/img/telegram.png" 
-                                alt="telegram_share" 
-                                width="25px"
-                                onclick="window.open(`https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent('Check out this!')}`)">
-                        </div>
-                    </div>
-                    <div class="d-inline-block my-2">|</div>
-                    <div class="d-inline-block">
-                        
-                        <p 
-                            id="post-link"
-                            class="d-inline-block my-2 py-2 px-2" 
-                            style="border-radius: 10px; cursor: pointer; width: 120px;"
-                            onclick="document.execCommand('copy')"
-                        >
-                            <img src="/img/copy.png" style="margin-right: 3px;" width="25px" alt="copy" /><span id="link"> Copy link</span>
-                        </p>
-                    </div>
-                </div>
-                </div>
-                <a href="https://github.com/ARTM2000" style="text-decoration: none;" target="_blank" rel="follow">
-    <div class="row mt-4 mb-2 ml-2">
-        <div class="col-2 col-sm-2 col-lg-1 px-1">
-            <img class="d-block" src="https://avatars.githubusercontent.com/u/50656840?v=4" width="55px" style="border-radius: 30px; margin-left: 10px;" />
-        </div>
-        <div class="col-9 px-3 px-sm-1 px-md-1 px-lg-4 px-xl-1">
-            <p class="text-body-secondary my-0 mx-md-0" style="font-size: 18px;">Alireza Tanoomandian</p>
-            <small class="text-body-secondary" >2024-06-14</small>
-        </div>
-    </div>
-</a>
-<hr>
-                <div class="row">
-                    <div class="col-12 col-md-6 my-3">
-                        
-                            <a href="https://m8e.ir/blog/2328841453-you-want-to-create-a-saas-here-is-important-key-factors-part1.html" style="text-decoration: none;">
-                                <div class="px-3 py-3 border border-1 text-body-emphasis" style="border-radius: 10px;">
-                                    <h5>You want to create a SaaS? here is important key factors - part1</h5>
-                                    <p class="my-1">&#171; Previous Post</p>
-                                </div>
-                            </a>
-                        
-                    </div>
-                    <div class="col-12 col-md-6 my-3">
-                        
-                            <a href="https://m8e.ir/blog/2363433053-when-should-and-should-not-refactor.html" style="text-decoration: none;">
-                                <div class="px-3 py-3 border border-1 text-body-emphasis" style="border-radius: 10px;">
-                                    <h5 style="text-align: right;">When should and should not REFACTOR?</h5>
-                                    <p class="my-1" style="text-align: right;">Next Post &#187;</p>
-                                </div>
-                            </a>
-                        
-                    </div>
-                </div>
-                <button 
-    onclick="window.location = 'https://m8e.ir'" 
-    class="btn text-secondary d-block my-4 p-0" 
-    style="cursor: pointer; font-size: .9em;"
-    >&#8592; Back to home page</button>
-            </div>
-        </div>
-    </div>
-    <script>
-        document.querySelectorAll(".content a").forEach(a => {
-            if (a.href.indexOf("https://m8e.ir") > -1) {
-                a.rel = "follow"
-            } else {
-                a.target = "_blank";
-                a.rel = "nofollow";
-            }
-        });
+            <nav class="share" aria-label="Share article">
+                <button id="post-link" data-link="https://m8e.ir/l/?p=2345716869" aria-live="polite">Copy link</button>
+                <a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fm8e.ir%2Fblog%2F2345716869-you-want-to-create-a-saas-here-is-important-key-factors-part2.html">LinkedIn ↗</a>
+                <a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fm8e.ir%2Fblog%2F2345716869-you-want-to-create-a-saas-here-is-important-key-factors-part2.html&amp;text=Check%20out%20this!">Twitter ↗</a>
+                <a target="_blank" rel="noopener" href="https://t.me/share/url?url=https%3A%2F%2Fm8e.ir%2Fblog%2F2345716869-you-want-to-create-a-saas-here-is-important-key-factors-part2.html&amp;text=Check%20out%20this!">Telegram ↗</a>
+            </nav>
+            <div class="meta">
+    <a href="https://github.com/ARTM2000" target="_blank" rel="noopener">
+        <img src="https://avatars.githubusercontent.com/u/50656840?v=4" width="32" height="32" alt="">
+        Alireza Tanoomandian
+    </a>
+    <time datetime="2024-06-14T18:41:04Z">14 Jun 2024</time>
+    <span>7 min read</span>
+</div>
 
-        document.querySelectorAll(".content blockquote").forEach(b => {
-            if (b.children.length > 1) {
-                const blockQuotes = []
-                for (let i = 0; i < b.children.length; i++) {
-                    const newB = document.createElement("blockquote")
-                    const ch = document.createElement(b.children[i].tagName.toLowerCase())
-                    ch.innerHTML = b.children[i].innerHTML;
-                    newB.appendChild(ch);
-                    blockQuotes.push(newB);
-                }
+            <nav class="neighbors" aria-label="Adjacent posts">
 
-                b.replaceWith(...blockQuotes);
-            }
-        });
+                    <a rel="prev" href="/blog/2328841453-you-want-to-create-a-saas-here-is-important-key-factors-part1.html"><small>← Previous Post</small><bdi>You want to create a SaaS? here is important key factors - part1</bdi></a>
 
-        document.getElementById('post-link').addEventListener('copy', (e) => {
-            e.preventDefault();
-            if (e.clipboardData) {
-                e.clipboardData.setData('text/plain', 'https://m8e.ir/l/?p=2345716869')
-                document.getElementById('link').innerText = " Copied!"
-                setTimeout(() => {
-                    document.getElementById('link').innerText = " Copy Link";
-                }, 1000)
-            }
-        });
 
-        document.querySelectorAll('.content img').forEach(img => {
-            const next = img.nextElementSibling;
-            if (!!next && next.tagName.toLowerCase() === "small") {
-                next.style = "display: block; font-size: 13px"
-                next.className += " text-body-secondary";
-            }
-        })
+                    <a rel="next" href="/blog/2363433053-when-should-and-should-not-refactor.html"><small>Next Post →</small><bdi>When should and should not REFACTOR?</bdi></a>
 
-        const fullSummary = document.getElementById("summary-content").dataset.full;
-        const previewSummary = document.getElementById("summary-content").textContent;
-        document.getElementById('summary-action').addEventListener('click', (e) => {
-            console.log(e.target.innerText);
-            if (e.target.innerText === 'more') {
-                document.getElementById('summary-content').innerText = fullSummary;
-                e.target.innerText = 'close';
-            } else {
-                document.getElementById('summary-content').innerText = previewSummary;
-                e.target.innerText = 'more';
-            }
-        })
-    </script>
+            </nav>
+            <a class="back" href="/">← All notes</a>
+
+        </article>
+    </main>
     <footer>
-	<div class="container mt-5">
-		<hr />
-        <div class="row my-4 px-1">
-            <div class="col-12">
-                <code class="text-body-emphasis">Created with ☕. Powered by GitHub</code>
-            </div>
-        </div>
-        <div class="d-inline-block px-2">
-            <a href="https://github.com/ARTM2000" target="_blank">
-                <img src="https://m8e.ir/img/github-mark-white.png" width="30px" alt="github" />
-            </a>
-        </div>
-        <div class="d-inline-block px-2">
-            <a href="https://linkedin.com/in/alirezatanoomandian" target="_blank">
-                <img src="https://m8e.ir/img/linkedin.png" width="30px" alt="linkedin" />
-            </a>
-        </div>
-        <br><br><br><br><br>
-	</div>
-	<script defer>
-		hljs.highlightAll();
-	</script>
-	<script defer>
-		// const darkModeActive = document.querySelector('html').dataset.bsTheme === 'dark'
-		document.querySelectorAll("table").forEach((element) => {
-			element.className +=
-				" table table-striped table-bordered border border-3";
-		});
-		document.querySelectorAll("tbody").forEach((element) => {
-			element.className += " table-group-divider";
-		});
-	</script>
+    <span>Alireza Tanoomandian · Created with ☕. Powered by GitHub</span>
+    <nav>
+        <a href="https://github.com/ARTM2000">GitHub ↗</a>
+        <a href="https://linkedin.com/in/alirezatanoomandian">LinkedIn ↗</a>
+        <a href="/feed.xml">RSS ↗</a>
+    </nav>
 </footer>
 
 </body>
+</html>
