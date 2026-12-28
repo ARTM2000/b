@@ -14,13 +14,13 @@
     color-scheme: light;
 }
 :root[data-theme='dark'] {
-    --paper: #1c1b19;
-    --ink: #f5f0e7;
-    --soft: #bab6ac;
-    --pen: #ffbc7f;
-    --rule: #41403b;
-    --margin: #764f41;
-    --wash: #302e29;
+    --paper: #101722;
+    --ink: #e7edf7;
+    --soft: #acb9cd;
+    --pen: #91baff;
+    --rule: #2b394d;
+    --margin: #415d85;
+    --wash: #1c293b;
     color-scheme: dark;
 }
 body {
