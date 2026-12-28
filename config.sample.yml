@@ -3,7 +3,6 @@
 
 full_repo_name: 'artm2000/github-action'
 domain: 'https://www.example.com'
-repo_pat: '<optional>'
 content:
   page_title: My Personal Blog
   introduction: |

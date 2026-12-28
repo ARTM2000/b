@@ -2,7 +2,7 @@ export class BlogPosts {
     constructor(config, request = fetch) {
         this.repo = config.getFullRepoName();
         this.authors = config.getAuthorUsernames();
-        this.token = config.getRepoPAT();
+        this.token = process.env.GITHUB_TOKEN;
         this.request = request;
     }
 

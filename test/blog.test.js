@@ -68,3 +68,16 @@ test('cleanup keeps assets, domain and permalink history', async t => {
     for (const dir of ['blog','l']) assert.deepEqual(fs.readdirSync(path.join(docs,dir)), []);
     assert.ok(fs.existsSync(path.join(root,'permalinks.json')));
 });
+
+test('issue requests use the runtime GitHub token', async t => {
+    const previous = process.env.GITHUB_TOKEN;
+    t.after(() => {
+        if (previous === undefined) delete process.env.GITHUB_TOKEN;
+        else process.env.GITHUB_TOKEN = previous;
+    });
+    process.env.GITHUB_TOKEN = 'test-token';
+    await new BlogPosts(config, async (_url, {headers}) => {
+        assert.equal(headers.authorization, 'Bearer test-token');
+        return Response.json([]);
+    }).getAllPosts();
+});

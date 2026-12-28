@@ -5,7 +5,6 @@ export class Config {
     #fullRepoName
     #content
     #authorUsernames
-    #repoPAT
 
     /**
      * @param {string} configPath 
@@ -16,20 +15,6 @@ export class Config {
         this.#setFullRepoName(data)
         this.#setContent(data)
         this.#setAuthorUsernames(data)
-        this.#setRepoPAT(data)
-    }
-
-    #setRepoPAT(data) {
-        if (data.repo_pat) {
-            this.#repoPAT = data.repo_pat;
-            return;
-        }
-        
-        this.#repoPAT = null
-    }
-
-    getRepoPAT() {
-        return this.#repoPAT;
     }
 
     #setAuthorUsernames(data) {

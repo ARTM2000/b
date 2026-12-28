@@ -16,10 +16,10 @@ control even when removing an article. It preserves the first published
 filename across title edits, cleanup and republication.
 
 The workflow runs on generator changes pushed to master, local issue events,
-manual dispatch and an hourly schedule. Issues in `ARTM2000/b` live outside
-this repository, so use **Actions → update-blog → Run workflow** for immediate
-sync. Scheduled runs can be delayed. The existing `PAT` Actions secret needs
-permission to push generated files to master. Keep credentials out of config.yml.
+manual dispatch and an hourly schedule.
+Actions uses the built-in `GITHUB_TOKEN` to read issues, push generated files
+and request a GitHub Pages build from master. Local builds can read public
+issues anonymously or use the `GITHUB_TOKEN` environment variable.
 
 ### Todo:
 - [x] Add a well designed for home page as portfolio or something else
