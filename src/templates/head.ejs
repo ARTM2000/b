@@ -15,14 +15,19 @@
     <link rel="stylesheet" href="<%= content.domain %>/css/default.min.css">
     <link rel="stylesheet" href="<%= content.domain %>/css/github-dark.min.css">
     <script src="<%= content.domain %>/js/highlight.min.js"></script>
+    <link rel="alternate" type="application/rss+xml" href="<%= content.domain %>/feed.xml">
+    <% if (content.schema) { %>
+    <script type="application/ld+json"><%- JSON.stringify(content.schema).replace(/</g, '\\u003c') %></script>
+    <% } %>
     <% if (content.withRobotsIndex) { %>
+    <link rel="canonical" href="<%= content.metaUrl %>">
     <meta name="robots" content="index,follow" />
     <% } else { %>
     <meta name="robots" content="noindex,nofollow" />
     <% } %>
     <meta name="description" content="<%= content.metaSubTitle || content.metaTitle %>" />
     <meta property="og:title" content="<%= content.metaTitle %>" />
-    <meta property="og:type" content="article" />
+    <meta property="og:type" content="<%= content.schema ? 'article' : 'website' %>" />
     <meta property="og:url" content="<%= content.metaUrl %>" />
     <meta property="og:image" content="<%= content.metaImage %>" />
     <meta name="twitter:title" content="<%= content.metaTitle %>">

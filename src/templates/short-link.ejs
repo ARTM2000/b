@@ -4,19 +4,9 @@
         <h5>Redirecting...</h5>
     </div>
     <script>
-        const matchRes = window.location.href.match(/\?p=(\d+)/);
-        if (!matchRes) {
-            window.location = '<%= content.domain %>'
-        }
-
-        const postId = matchRes[1];
-        const postsMappingUrl = JSON.parse('<%- postsMap %>');
-        const url = postsMappingUrl[postId];
-        if (!!url) {
-            window.location = atob(url);
-        } else {
-            window.location = '<%= content.domain %>'
-        }
+        const id = new URLSearchParams(location.search).get('p');
+        const links = <%- JSON.stringify(postsMap).replace(/</g, '\\u003c') %>;
+        location.replace(Object.hasOwn(links, id) ? links[id] : '/');
     </script>
     <%- include('footer.ejs') %>
 </body>

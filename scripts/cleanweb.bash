@@ -1,5 +1,4 @@
-#! /usr/bin/env bash
-
-rm -f ${PWD}/web/index.html;
-rm -f ${PWD}/web/data.json;
-rm -f ${PWD}/web/blog/*.html;
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/../docs"
+rm -f index.html 404.html data.json sitemap.xml feed.xml l/index.html blog/*.html

@@ -11,7 +11,7 @@
                 <h1 id="post-title" class="text-body-emphasis mt-3"><%= post.title %></h1>
                 <small class="text-body-secondary">
                     <strong style="font-size: 15px;">Summary. </strong>
-                    <span id="summary-content"><%= post.subTitlePreview %> </span>
+                    <span id="summary-content" data-full="<%= post.subTitle %>"><%= post.subTitlePreview %> </span>
                     <span><strong style="font-size: 15px;cursor: pointer;" id="summary-action">more</strong></span>
                 </small>
                 <%- include('author.ejs') %>
@@ -136,8 +136,8 @@
             }
         })
 
-        const fullSummary = "<%- post.subTitle %>";
-        const previewSummary = "<%- post.subTitlePreview %>";
+        const fullSummary = document.getElementById("summary-content").dataset.full;
+        const previewSummary = document.getElementById("summary-content").textContent;
         document.getElementById('summary-action').addEventListener('click', (e) => {
             console.log(e.target.innerText);
             if (e.target.innerText === 'more') {

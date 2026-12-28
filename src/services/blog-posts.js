@@ -1,164 +1,51 @@
-import https from 'https'
-import { Config } from './config.js';
-
 export class BlogPosts {
-    #githubRepositoryAddress
-    #posts
-    #authorUsernames
-    #repoPAT
-
-    /**
-     * @param {Config} config 
-     */
-    constructor(config) {
-        this.#posts = [];
-        this.#githubRepositoryAddress = config.getFullRepoName()
-        this.#authorUsernames = config.getAuthorUsernames()
-        this.#repoPAT = config.getRepoPAT();
+    constructor(config, request = fetch) {
+        this.repo = config.getFullRepoName();
+        this.authors = config.getAuthorUsernames();
+        this.token = config.getRepoPAT();
+        this.request = request;
     }
 
-    /**
-     * @returns {Promise<array>}
-     */
-    async getMainPagePosts() {
-        if (this.#posts.length === 0) {
-            await this.#fetchAllPosts()
-        }
-
-        return this.#posts;
-    }
-
-    /**
-     * @returns {Promise<array>}
-     */
     async getAllPosts() {
-        if (this.#posts.length === 0) {
-            await this.#fetchAllPosts()
-        }
-
-        return this.#posts;
-    }
-
-    async #fetchAllPosts() {
-        let page = 1, perPage = 30;
-        while (true) {
-            console.log(`request for page ${page} with count of ${perPage}`);
-            const posts = (await this.#fetchPostsByPage(page, perPage))
-                .filter((p) => this.#filterPost(p))
-                .map((p) => this.#formatPost(p))
-            this.#posts.push(...posts)
-            if (posts.length === 0 || posts.length < perPage) {
-                break;
+        const headers = { accept: 'application/vnd.github+json' };
+        if (this.token) headers.authorization = 'Bearer ' + this.token;
+        const posts = [];
+        const perPage = 30;
+        for (let page = 1; ; page++) {
+            const url = new URL('https://api.github.com/repos/' + this.repo + '/issues');
+            url.search = new URLSearchParams({ state: 'closed', page, per_page: perPage });
+            const response = await this.request(url, { headers, signal: AbortSignal.timeout(15000) });
+            if (!response.ok) throw new Error('GitHub issues request failed: ' + response.status);
+            const issues = await response.json();
+            if (!Array.isArray(issues)) throw new Error('Invalid GitHub response');
+            for (const issue of issues) {
+                if (issue.pull_request || issue.author_association !== 'OWNER' ||
+                    !Object.hasOwn(this.authors, issue.user?.login) ||
+                    issue.title.trimStart().startsWith('[Archived]')) continue;
+                posts.push(this.format(issue));
             }
-            page++;
+            if (issues.length < perPage) break;
         }
-
-        this.#posts.sort((a, b) => new Date(a.createdAt).valueOf() < new Date(b.createdAt).valueOf())
+        return posts.sort((a,b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || b.id - a.id);
     }
 
-    /**
-     * @param {object} post
-     * @returns {boolean}
-     */
-    #filterPost(post) {
-        if (post.author_association != "OWNER" || Object.keys(this.#authorUsernames).indexOf(post.user.login) < 0) {
-            return false
-        }
-        if (post.title.match(/^\[Archived\]/)) {
-            return false
-        }
-
-        return true
-    }
-
-    /**
-     * @param {object} post
-     * @returns {object}
-     */
-    #formatPost(post) {
-        const p = {}
-        p.id = post.id;
-        p.subTitle = '';
-        const subTitleRegexp = new RegExp(/\[.+\]/)
-        if (subTitleRegexp.test(post.title)) {
-            p.subTitle = 
-            post.title.match(subTitleRegexp)[0]
-            .replace('[', '')
-            .replace(']', '')
-            .trim()
-        }
-
-        p.title = post.title.trim();
-        if (p.subTitle !== '') {
-            p.title = p.title.replace(subTitleRegexp, '').trim()
-        }
-
-        p.body = post.body;
-        const postImages = post.body.match(/!\[[^\]]*\]\((.*?)\s*("(?:.*[^"])")?\s*\)/);
-		p.mainImage = !!postImages ? postImages[1] : ''
-        
-        p.user = {
-            username: post.user.login,
-            name: this.#authorUsernames[post.user.login] || post.user.login,
-            avatar_url: post.user.avatar_url,
-            page: post.user.html_url,
+    format(issue) {
+        const { id, title, user, labels, created_at, closed_at } = issue;
+        const summary = title.match(/\[(.+)\]/);
+        const body = issue.body ?? '';
+        const image = body.match(/!\[[^\]]*\]\(([^\s)]+)/)?.[1];
+        return {
+            id, body,
+            title: title.replace(summary?.[0] ?? '', '').trim(),
+            subTitle: summary?.[1].trim() ?? '',
+            mainImage: image && /^(https?:\/\/|\/(?!\/))/i.test(image) ? image : '',
+            user: {
+                username: user.login, name: this.authors[user.login] || user.login,
+                avatar_url: user.avatar_url, page: user.html_url,
+            },
+            createdAt: created_at, publishedAt: closed_at,
+            formattedPublishedAt: new Date(closed_at).toISOString().slice(0,10),
+            categories: labels.map(({id,name,color,description}) => ({id,name,color:'#'+color,description})),
         };
-        p.createdAt = post.created_at;
-        p.publishedAt = post.closed_at;
-
-        const d = (new Date(post.closed_at)).toLocaleDateString().split('/');
-        p.formattedPublishedAt = `${d[2]}-${d[0] > 9 ? d[0] : '0'+d[0]}-${d[1] > 9 ? d[1] : '0'+d[1]}`;
-        p.categories = [];
-        if (post.labels.length > 0) {
-            p.categories = post.labels.map(lbl => ({ 
-                id: lbl.id, 
-                name: lbl.name, 
-                color: `#${lbl.color}`,
-                description: lbl.description,
-            }))
-        }
-        return p
-    }
-
-    #fetchPostsByPage(page = 1, perPage = 10) {
-        return new Promise((resolve, reject) => {
-            const headers = {
-                'accept': 'application/vnd.github+json',
-                'X-GitHub-Api-Version': '2022-11-28',
-                'user-agent': 'request'
-            }
-            if (this.#repoPAT) {
-                headers['authorization'] = `Bearer ${this.#repoPAT}`
-            }
-
-            const req = https.get(
-                `https://api.github.com/repos/${this.#githubRepositoryAddress}/issues?state=closed&page=${page}&per_page=${perPage}`, 
-                {
-                    headers: headers,
-                    timeout: 15 * 1000, // 15s
-                    method: 'GET',
-                },
-                (res) => {
-                    if (res.statusCode < 200 || res.statusCode > 299) {
-                        return reject(new Error(`HTTP status code ${res.statusCode}`))
-                    }
-                
-                    const body = []
-                    res.on('data', (chunk) => body.push(chunk))
-                    res.on('end', () => {
-                        const resString = JSON.parse(Buffer.concat(body).toString())
-                        resolve(resString)
-                    })
-            })
-                  
-            req.on('error', (err) => {
-                reject(err)
-            })
-        
-            req.on('timeout', () => {
-            req.destroy()
-                reject(new Error('Request time out'))
-            })
-        })
     }
 }

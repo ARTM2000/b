@@ -1,8 +1,11 @@
 <div class="col-12 col-md-6 col-lg-6 col-xl-4">
     <div class="card mt-2 mb-3" style="border-radius: 10px; overflow: hidden;">
         <a href="<%= post.url %>" rel="follow" style="text-decoration: none; cursor: pointer;">
-            <div style="width: 100%; height: 250px; background-color: #7d7d7d2f; background-position: center; background-size: cover; background-image: url(<%= post.mainImage %>);"></div>
-            <img src="<%= post.mainImage %>" loading="lazy" hidden>
+            <% if (post.mainImage) { %>
+            <img src="<%= post.mainImage %>" alt="" loading="lazy" style="width: 100%; height: 250px; object-fit: cover;">
+            <% } else { %>
+            <div style="height: 250px; background-color: #7d7d7d2f;"></div>
+            <% } %>
             <div class="card-body">
                 <small class="text-body-secondary" ><%= post.formattedPublishedAt %></small><br/>
                 <h4 class="card-title text-body-emphasis mt-2"><%= post.title %></h4>

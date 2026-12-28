@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title><%= content.pageTitle %></title>
+<link><%= content.domain %>/</link>
+<description>Latest articles from <%= content.pageTitle %></description>
+<% for (const post of posts) { %>
+<item>
+<title><%= post.title %></title>
+<link><%= post.url %></link>
+<guid><%= post.url %></guid>
+<description><%= post.subTitle %></description>
+<pubDate><%= new Date(post.publishedAt).toUTCString() %></pubDate>
+</item>
+<% } %>
+</channel></rss>

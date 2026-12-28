@@ -1,252 +1,105 @@
-import fs from "fs";
-import ejs from "ejs";
-import showdown from "showdown";
+import fs from 'node:fs';
+import path from 'node:path';
+import ejs from 'ejs';
+import showdown from 'showdown';
+import sanitize from 'sanitize-html';
 
-import { BlogPosts } from "./blog-posts.js";
-import { Config } from "./config.js";
+const converter = new showdown.Converter({ tables: true, emoji: true, tasklists: true, smoothLivePreview: true });
+
+function markdown(source) {
+    return sanitize(converter.makeHtml(source), {
+        allowedTags: [...sanitize.defaults.allowedTags, 'img', 'input', 'details', 'summary', 'del'],
+        allowedAttributes: {
+            ...sanitize.defaults.allowedAttributes,
+            code: ['class'], pre: ['class'], li: ['class'],
+            input: ['type', 'disabled', 'checked'],
+            ...Object.fromEntries(['h1','h2','h3','h4','h5','h6'].map(tag => [tag, ['id']])),
+        },
+        transformTags: { input: sanitize.simpleTransform('input', {type:'checkbox', disabled:'disabled'}) },
+        allowedSchemes: ['https', 'http', 'mailto'],
+        allowProtocolRelative: false,
+    });
+}
+
+function preview(text, limit) {
+    const words = text.split(/\s+/);
+    return words.length > limit ? words.slice(0, limit).join(' ') + ' ...' : text;
+}
+
+function filename(post, links) {
+    const slug = post.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0,120).replace(/^-|-$/g,'');
+    const name = links[post.id] ??= post.id + (slug ? '-' + slug : '') + '.html';
+    if (!name.startsWith(post.id + '-') && name !== post.id + '.html') throw new Error('Mismatched permalink');
+    if (!/^[a-z0-9'-]+\.html$/.test(name)) throw new Error('Invalid permalink');
+    return name;
+}
+
+function indexData(posts) {
+    const categories = new Map();
+    const entries = posts.map(({id,title,subTitle,createdAt,publishedAt,url,categories: labels}) => {
+        const refs = labels.map(({id}) => ({id}));
+        for (const label of labels) {
+            if (!categories.has(label.id)) categories.set(label.id, {...label, posts: []});
+            categories.get(label.id).posts.push({id, categories: refs});
+        }
+        return {id,title,subTitle,createdAt,publishedAt,categories: refs,url};
+    });
+    return {posts: entries, categories: [...categories.values()]};
+}
 
 export class Renderer {
-	#templatesFolderPath = import.meta.dirname + "/../templates/";
-	#targetFolderPath = import.meta.dirname + "/../../docs/";
-	#JSONDumpFilePath = import.meta.dirname + "/../../docs/data.json";
-	#blogPostsDirPath = this.#targetFolderPath + "blog/";
-	#blogPosts;
-	#config;
+    constructor(blog, config, root = path.resolve(import.meta.dirname, '../..')) {
+        this.blog = blog;
+        this.config = config;
+        this.root = root;
+    }
 
-	/**
-	 * @param {BlogPosts} blogPosts
-	 * @param {Config} config
-	 */
-	constructor(blogPosts, config) {
-		this.#blogPosts = blogPosts;
-		this.#config = config;
-	}
+    async build() {
+        const content = {...this.config.getContent()};
+        content.introduction = markdown(content.introduction);
+        content.metaImage = new URL(content.metaImage, content.domain).href;
+        const manifest = path.join(this.root, 'permalinks.json');
+        const links = fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest,'utf8')) : {};
+        const posts = (await this.blog.getAllPosts()).map(post => {
+            const file = 'blog/' + filename(post, links);
+            return {...post, file, url: content.domain + '/' + file};
+        });
+        const cards = posts.map(p => ({...p, subTitle: preview(p.subTitle,20)}));
+        const hidden = {...content, withRobotsIndex: false};
+        const files = new Map();
+        const render = async (file, template, data) => {
+            const source = path.join(import.meta.dirname, '../templates', template + '.ejs');
+            files.set(file, await ejs.renderFile(source, {content, posts, ...data}));
+        };
+        await render('index.html', 'index', {posts: cards});
+        await render('404.html', '404', {content: hidden, posts: cards.slice(0,5)});
+        for (const [i,p] of posts.entries()) {
+            const subTitlePreview = preview(p.subTitle,30);
+            const image = new URL(p.mainImage || content.metaImage, content.domain).href;
+            const schema = {
+                '@context':'https://schema.org', '@type':'BlogPosting', headline:p.title,
+                url:p.url, image, datePublished:p.publishedAt, author:{'@type':'Person', name:p.user.name},
+            };
+            await render(p.file, 'post', {
+                post: {...p, body: markdown(p.body), subTitlePreview},
+                content: {...content, pageTitle:p.title, metaTitle:p.title, metaUrl:p.url,
+                    metaSubTitle:subTitlePreview, metaImage:image, schema},
+                prevPost:posts[i+1], nextPost:posts[i-1],
+            });
+        }
+        const postsMap = Object.fromEntries(posts.map(p => [p.id,p.url]));
+        await render('l/index.html','short-link',{content:hidden, postsMap});
+        await render('sitemap.xml','sitemap');
+        await render('feed.xml','feed');
+        files.set('data.json', JSON.stringify(indexData(posts)));
 
-	async renderIndexPage() {
-		const templatePath = "index.ejs";
-		const targetPath = "index.html";
-
-		const content = this.#config.getContent();
-		content.introduction = this.#convertMarkdownToHtml(content.introduction);
-
-		const payload = {
-			posts: (await this.#blogPosts.getMainPagePosts()).map((p) => {
-				const subTitleWords = p.subTitle.split(/\s{1,}/g);
-				const maxSubTitleWords = 20;
-
-				return {
-					...p,
-					subTitle: subTitleWords.length > maxSubTitleWords ? 
-						subTitleWords.splice(0, maxSubTitleWords).join(' ') + ' ...' : 
-						p.subTitle,
-					fullSubTitle: p.subTitle,
-					url: `${content.domain}/${this.#getPostUrlLink(p)}`,
-				}
-			}),
-			content: content,
-		};
-		this.#renderTemplate(templatePath, targetPath, payload);
-	}
-
-	async renderBlogPosts() {
-		// first clean all blog posts
-		await this.#cleanAllBlogPostFiles()
-		
-		const templatePath = "post.ejs";
-		const allPosts = await this.#blogPosts.getAllPosts();
-		const content = this.#config.getContent();
-		const maxSubTitlePreviewWords = 30;
-
-		for (let i = 0; i < allPosts.length; i++) {
-			const post = allPosts[i];
-
-			const subTitleWords = post.subTitle.split(/\s{1,}/g);
-			post.subTitlePreview = subTitleWords.length > maxSubTitlePreviewWords ? 
-				subTitleWords.splice(0, maxSubTitlePreviewWords).join(' ') + ' ...' : 
-				post.subTitle;
-
-			const payload = {
-				post: { ...post, body: this.#convertMarkdownToHtml(post.body) },
-				content: {
-					...content,
-					pageTitle: post.title,
-					metaTitle: post.title,
-					metaSubTitle: post.subTitlePreview || "",
-					metaUrl: `${content.metaUrl}/${this.#getPostUrlLink(post)}`,
-					metaImage: post.mainImage,
-				},
-				prevPost: null,
-				nextPost: null,
-			};
-			if (i !== 0) {
-				const nextPost = allPosts[i - 1];
-				payload.nextPost = {
-					title: nextPost.title,
-					url: `${content.domain}/${this.#getPostUrlLink(nextPost)}`,
-				};
-			}
-
-			if (i !== allPosts.length - 1) {
-				const prevPost = allPosts[i + 1];
-				payload.prevPost = {
-					title: prevPost.title,
-					url: `${content.domain}/${this.#getPostUrlLink(prevPost)}`,
-				};
-			}
-
-			const targetPath = this.#getPostUrlLink(post);
-			this.#renderTemplate(templatePath, targetPath, payload);
-		}
-	}
-
-	async render404Page() {
-		const posts = await this.#blogPosts.getMainPagePosts();
-		const postsFor404 = posts.slice(0, 5);
-
-		const templatePath = "404.ejs";
-		const targetPath = "404.html";
-
-		const content = this.#config.getContent();
-
-		const payload = {
-			posts: postsFor404.map((p) => {
-				const subTitleWords = p.subTitle.split(/\s{1,}/g);
-				const maxSubTitleWords = 20;
-
-				return {
-					...p,
-					subTitle: subTitleWords.length > maxSubTitleWords ? 
-						subTitleWords.splice(0, maxSubTitleWords).join(' ') + ' ...' : 
-						p.subTitle,
-					url: `${content.domain}/${this.#getPostUrlLink(p)}`,
-				}
-			}),
-			content: { ...content, withRobotsIndex: false },
-		};
-		this.#renderTemplate(templatePath, targetPath, payload);
-	}
-
-	async #cleanAllBlogPostFiles() {
-		for (const file of fs.readdirSync(this.#blogPostsDirPath)) {
-			if (file.match(/\.html$/)) {
-				fs.unlinkSync(this.#blogPostsDirPath + file)
-			}
-		}
-	}
-
-	async dumpDataToJSON() {
-		const d = {
-			posts: [],
-			categories: [],
-		};
-
-		const content = this.#config.getContent();
-		const categories = {};
-
-		const allPosts = await this.#blogPosts.getAllPosts();
-		for (const p of allPosts) {
-			const formattedPost = {
-				id: p.id,
-				title: p.title,
-				subTitle: p.subTitle,
-				createdAt: p.createdAt,
-				publishedAt: p.publishedAt,
-				categories: p.categories.map((c) => ({ id: c.id })),
-				url: `${content.domain}/${this.#getPostUrlLink(p)}`,
-			};
-			d.posts.push(formattedPost);
-			for (const cg of p.categories) {
-				const postData = {
-					id: p.id,
-					categories: p.categories.map((c) => ({ id: c.id })),
-				};
-
-				if (categories[cg.name] === undefined) {
-					categories[cg.name] = {
-						...cg,
-						posts: [postData],
-					};
-				} else {
-					categories[cg.name].posts.push(postData);
-				}
-			}
-		}
-		d.categories = Object.values(categories);
-
-		if (fs.existsSync(this.#JSONDumpFilePath)) {
-			fs.unlinkSync(this.#JSONDumpFilePath);
-		}
-		fs.writeFileSync(this.#JSONDumpFilePath, JSON.stringify(d));
-	}
-
-	async createShortUrlLinkPage() {
-		const templatePath = 'short-link.ejs';
-		const targetPath = 'l/index.html'
-		const content = this.#config.getContent();
-
-		const allPosts = await this.#blogPosts.getAllPosts();
-		const postsMap = {};
-		for (const p of allPosts) {
-			postsMap[p.id] = Buffer.from(`${content.domain}/${this.#getPostUrlLink(p)}`).toString('base64')
-		}
-
-		const payload = {
-			postsMap: JSON.stringify(postsMap),
-			content: {...content, withRobotsIndex: false},
-		};
-		this.#renderTemplate(templatePath, targetPath, payload);
-	}
-
-	#getPostUrlLink(post) {
-		return `blog/${post.id}-${this.#prettyUrl(post.title)}.html`;
-	}
-
-	#prettyUrl(value) {
-		return value
-			.replace(/\s{1,}/g, "-")
-			.replace(/@/g, "")
-			.replace(/\?/g, "")
-			.replace(/\$/g, "")
-			.replace(/!/g, "")
-			.replace(/#/g, "")
-			.replace(/-{2,}/g, "-")
-			.toLowerCase();
-	}
-
-	/**
-	 * @param {string} templatePath
-	 * @param {string} targetPath
-	 * @param {object} payload
-	 */
-	#renderTemplate(templatePath, targetPath, payload) {
-		const fullTemplate = this.#templatesFolderPath + templatePath;
-		const fullTarget = this.#targetFolderPath + targetPath;
-
-		const templateContent = fs.readFileSync(fullTemplate, "utf8");
-		const html = ejs.render(templateContent, payload, {
-			includer: (originalPath) => {
-				return {
-					template: fs.readFileSync(
-						this.#templatesFolderPath + originalPath,
-						"utf8"
-					),
-				};
-			},
-		});
-		fs.writeFileSync(fullTarget, html);
-	}
-
-	/**
-	 * @param {string} markdown
-	 * @returns {string}
-	 */
-	#convertMarkdownToHtml(markdown) {
-		return new showdown.Converter({
-			tables: true,
-			emoji: true,
-			noHeaderId: false,
-			smoothLivePreview: true,
-			tasklists: true,
-		}).makeHtml(markdown);
-	}
+        // Finish fetching and rendering before replacing any published files.
+        const docs = path.join(this.root,'docs');
+        for (const dir of ['blog','l']) fs.mkdirSync(path.join(docs,dir), {recursive:true});
+        for (const [file, text] of files) fs.writeFileSync(path.join(docs,file), text);
+        for (const name of fs.readdirSync(path.join(docs,'blog'))) {
+            if (name.endsWith('.html') && !files.has('blog/' + name)) fs.unlinkSync(path.join(docs,'blog',name));
+        }
+        fs.writeFileSync(manifest, JSON.stringify(links,null,2) + '\n');
+    }
 }
