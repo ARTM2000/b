@@ -81,3 +81,20 @@ test('issue requests use the runtime GitHub token', async t => {
         return Response.json([]);
     }).getAllPosts();
 });
+
+test('Markdown keeps published heading IDs and GitHub formatting', async t => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'blog-'));
+    t.after(() => fs.rmSync(root, {recursive:true, force:true}));
+    const body = [
+        '## What is SaaS?', '## What is SaaS?', '- [x] done :rocket:',
+        '| A | B |\n|---|---|\n| 1 | 2 |', '```js\nconst x = 1;\n```',
+    ].join('\n\n');
+    const blog = new BlogPosts(config, async () => Response.json([{...issue(1), body}]));
+    await new Renderer(blog, config, root).build();
+    const html = fs.readFileSync(path.join(root, 'docs/blog/1-hello-goodbye.html'), 'utf8');
+    assert.match(html, /<h2 id="whatissaas">/);
+    assert.match(html, /<h2 id="whatissaas-1">/);
+    assert.match(html, /<input [^>]*checked/);
+    assert.ok(html.includes('🚀') && html.includes('<table>'));
+    assert.match(html, /<code class="language-js">/);
+});

@@ -1,13 +1,27 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import ejs from 'ejs';
-import showdown from 'showdown';
+import MarkdownIt from 'markdown-it';
+import { full as emoji } from 'markdown-it-emoji';
+import taskLists from 'markdown-it-task-lists';
 import sanitize from 'sanitize-html';
 
-const converter = new showdown.Converter({ tables: true, emoji: true, tasklists: true, smoothLivePreview: true });
+const converter = new MarkdownIt({ html: true }).use(emoji, { shortcuts: {} }).use(taskLists);
+
+// Keep existing Showdown fragment links stable, including repeated headings.
+converter.core.ruler.push('heading_ids', ({tokens}) => {
+    const counts = new Map();
+    for (const [index, token] of tokens.entries()) {
+        if (token.type !== 'heading_open') continue;
+        const id = tokens[index + 1].content.replace(/\W/g, '').toLowerCase();
+        const count = counts.get(id) ?? 0;
+        token.attrSet('id', count ? id + '-' + count : id);
+        counts.set(id, count + 1);
+    }
+});
 
 function markdown(source) {
-    return sanitize(converter.makeHtml(source), {
+    return sanitize(converter.render(source), {
         allowedTags: [...sanitize.defaults.allowedTags, 'img', 'input', 'details', 'summary', 'del'],
         allowedAttributes: {
             ...sanitize.defaults.allowedAttributes,
